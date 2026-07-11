@@ -3,9 +3,15 @@ const express = require("express");
 const {
   createPlace,
   getAllPlaces,
+  searchPlaces,
   getPlaceById,
   updatePlace,
   deletePlace,
+  savePlace,
+  unsavePlace,
+  getSavedPlaces,
+  likePlace,
+  unlikePlace,
 } = require("../controllers/place.controller");
 
 const protect = require("../middleware/auth.middleware");
@@ -27,6 +33,21 @@ router.post(
   validate,
   createPlace
 );
+
+// ⭐ Saved Places
+router.get("/search", searchPlaces);
+
+router.post("/:id/save", protect, savePlace);
+
+router.delete("/:id/save", protect, unsavePlace);
+
+router.get("/saved/me", protect, getSavedPlaces);
+
+// ❤️ Like Place
+router.post("/:id/like", protect, likePlace);
+
+// 💔 Unlike Place
+router.delete("/:id/like", protect, unlikePlace);
 
 // Get All Places
 router.get("/", getAllPlaces);

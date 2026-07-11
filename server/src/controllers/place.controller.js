@@ -46,8 +46,6 @@ const createPlace = async (req, res) => {
       data: place,
     });
   } catch (error) {
-    console.error(error);
-
     return res.status(400).json({
       success: false,
       message: error.message,
@@ -58,6 +56,22 @@ const createPlace = async (req, res) => {
 const getAllPlaces = async (req, res) => {
   try {
     const places = await placeService.getAllPlaces();
+
+    return res.status(200).json({
+      success: true,
+      data: places,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+const searchPlaces = async (req, res) => {
+  try {
+    const places = await placeService.searchPlaces(req.query);
 
     return res.status(200).json({
       success: true,
@@ -134,10 +148,127 @@ const deletePlace = async (req, res) => {
   }
 };
 
-module.exports = {
+// ⭐ Save Place
+const savePlace = async (req, res) => {
+  try {
+    await placeService.savePlace(
+      req.params.id,
+      req.user._id
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Place saved successfully",
+    });
+  } catch (error) {
+    return res.status(400).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// ⭐ Unsave Place
+const unsavePlace = async (req, res) => {
+  try {
+    await placeService.unsavePlace(
+      req.params.id,
+      req.user._id
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Place removed from saved places",
+    });
+  } catch (error) {
+    return res.status(400).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// ⭐ Get Saved Places
+const getSavedPlaces = async (req, res) => {
+  try {
+    const places = await placeService.getSavedPlaces(
+      req.user._id
+    );
+
+    return res.status(200).json({
+      success: true,
+      data: places,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// ❤️ Like Place
+const likePlace = async (req, res) => {
+  try {
+    await placeService.likePlace(
+      req.params.id,
+      req.user._id
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Place liked successfully",
+    });
+  } catch (error) {
+    return res.status(400).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// 💔 Unlike Place
+const unlikePlace = async (req, res) => {
+  try {
+    await placeService.unlikePlace(
+      req.params.id,
+      req.user._id
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Place unliked successfully",
+    });
+  } catch (error) {
+    return res.status(400).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+console.log({
   createPlace,
   getAllPlaces,
+  searchPlaces,
   getPlaceById,
   updatePlace,
   deletePlace,
+  savePlace,
+  unsavePlace,
+  getSavedPlaces,
+});
+
+module.exports = {
+  createPlace,
+  getAllPlaces,
+  searchPlaces,
+  getPlaceById,
+  updatePlace,
+  deletePlace,
+  savePlace,
+  unsavePlace,
+  getSavedPlaces,
+  likePlace,
+  unlikePlace,
 };
