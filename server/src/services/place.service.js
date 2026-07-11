@@ -1,8 +1,9 @@
 const Place = require("../models/place.model");
 
-const createPlace = async (placeData, userId) => {
+const createPlace = async (placeData, userId, images = []) => {
   return await Place.create({
     ...placeData,
+    images,
     createdBy: userId,
   });
 };

@@ -10,6 +10,7 @@ const {
 
 const protect = require("../middleware/auth.middleware");
 const validate = require("../middleware/validate.middleware");
+const upload = require("../middleware/upload.middleware");
 
 const {
   createPlaceValidation,
@@ -21,6 +22,7 @@ const router = express.Router();
 router.post(
   "/",
   protect,
+  upload.array("images", 5),
   createPlaceValidation,
   validate,
   createPlace
@@ -36,6 +38,7 @@ router.get("/:id", getPlaceById);
 router.put(
   "/:id",
   protect,
+  upload.array("images", 5),
   updatePlace
 );
 

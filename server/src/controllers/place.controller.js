@@ -1,10 +1,43 @@
 const placeService = require("../services/place.service");
+const cloudinary = require("../config/cloudinary");
+const streamifier = require("streamifier");
+
+const uploadToCloudinary = (file) => {
+  return new Promise((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      {
+        folder: "hiddenly/places",
+        resource_type: "image",
+      },
+      (error, result) => {
+        if (error) return reject(error);
+        resolve(result);
+      }
+    );
+
+    streamifier.createReadStream(file.buffer).pipe(stream);
+  });
+};
 
 const createPlace = async (req, res) => {
   try {
+    let images = [];
+
+    if (req.files && req.files.length > 0) {
+      const uploadedImages = await Promise.all(
+        req.files.map((file) => uploadToCloudinary(file))
+      );
+
+      images = uploadedImages.map((image) => ({
+        url: image.secure_url,
+        publicId: image.public_id,
+      }));
+    }
+
     const place = await placeService.createPlace(
       req.body,
-      req.user._id
+      req.user._id,
+      images
     );
 
     return res.status(201).json({
@@ -13,6 +46,8 @@ const createPlace = async (req, res) => {
       data: place,
     });
   } catch (error) {
+    console.error(error);
+
     return res.status(400).json({
       success: false,
       message: error.message,
@@ -98,7 +133,6 @@ const deletePlace = async (req, res) => {
     });
   }
 };
-
 
 module.exports = {
   createPlace,
