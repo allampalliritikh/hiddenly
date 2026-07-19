@@ -1,0 +1,80 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import MainLayout from "../layouts/MainLayout";
+
+import Home from "../pages/Home/Home";
+import Explore from "../pages/Explore/Explore";
+import Place from "../pages/Place/Place";
+import Login from "../pages/Login/Login";
+import Register from "../pages/Register/Register";
+import Profile from "../pages/Profile/Profile";
+import AddPlace from "../pages/AddPlace/AddPlace";
+import Notifications from "../pages/Notifications/Notifications";
+import ExploreMap from "../pages/ExploreMap";
+
+import ProtectedRoute from "./ProtectedRoute";
+
+function AppRoutes() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* Main Layout */}
+        <Route element={<MainLayout />}>
+          <Route path="/" element={<Home />} />
+
+          <Route
+            path="/explore"
+            element={<Explore />}
+          />
+
+          <Route path="/map" element={<ExploreMap />} />
+
+          <Route
+            path="/place/:id"
+            element={<Place />}
+          />
+
+          <Route
+            path="/profile/:username"
+            element={
+              <ProtectedRoute>
+                <Profile />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/notifications"
+            element={
+              <ProtectedRoute>
+                <Notifications />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/add-place"
+            element={
+              <ProtectedRoute>
+                <AddPlace />
+              </ProtectedRoute>
+            }
+          />
+        </Route>
+
+        {/* Auth Routes */}
+        <Route
+          path="/login"
+          element={<Login />}
+        />
+
+        <Route
+          path="/register"
+          element={<Register />}
+        />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default AppRoutes;

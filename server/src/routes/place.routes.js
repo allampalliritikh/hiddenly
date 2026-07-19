@@ -7,14 +7,14 @@ const {
   getPlaceById,
   updatePlace,
   deletePlace,
-  savePlace,
-  unsavePlace,
+  toggleSavePlace,
   getSavedPlaces,
-  likePlace,
-  unlikePlace,
+  toggleLikePlace,
+  verifyLocation,
 } = require("../controllers/place.controller");
 
 const protect = require("../middleware/auth.middleware");
+const optionalAuth = require("../middleware/optionalAuth.middleware");
 const validate = require("../middleware/validate.middleware");
 const upload = require("../middleware/upload.middleware");
 
@@ -34,26 +34,43 @@ router.post(
   createPlace
 );
 
-// ⭐ Saved Places
+// Search Places
+router.post(
+  "/verify-location",
+  protect,
+  verifyLocation
+);
 router.get("/search", searchPlaces);
 
-router.post("/:id/save", protect, savePlace);
+// Saved Places
+router.post(
+  "/:id/save",
+  protect,
+  toggleSavePlace
+);
 
-router.delete("/:id/save", protect, unsavePlace);
+router.get(
+  "/saved/me",
+  protect,
+  getSavedPlaces
+);
 
-router.get("/saved/me", protect, getSavedPlaces);
-
-// ❤️ Like Place
-router.post("/:id/like", protect, likePlace);
-
-// 💔 Unlike Place
-router.delete("/:id/like", protect, unlikePlace);
+// Like Place (Toggle)
+router.post(
+  "/:id/like",
+  protect,
+  toggleLikePlace
+);
 
 // Get All Places
 router.get("/", getAllPlaces);
 
 // Get Single Place
-router.get("/:id", getPlaceById);
+router.get(
+  "/:id",
+  optionalAuth,
+  getPlaceById
+);
 
 // Update Place
 router.put(

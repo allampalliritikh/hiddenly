@@ -2,7 +2,10 @@ const authService = require("../services/auth.service");
 
 const registerUser = async (req, res) => {
   try {
-    const result = await authService.register(req.body);
+    const result = await authService.register(
+      req.body,
+      req.file
+    );
 
     return res.status(201).json({
       success: true,

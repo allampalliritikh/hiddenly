@@ -14,11 +14,14 @@ const {
 const validate = require("../middleware/validate.middleware");
 const protect = require("../middleware/auth.middleware");
 
+const upload = require("../middleware/upload.middleware");
+
 const router = express.Router();
 
 // Register
 router.post(
   "/register",
+  upload.single("avatar"),
   registerValidation,
   validate,
   registerUser
@@ -32,7 +35,7 @@ router.post(
   loginUser
 );
 
-// Get Current Logged-in User
+// Current User
 router.get(
   "/me",
   protect,

@@ -43,6 +43,27 @@ const userSchema = new mongoose.Schema(
       maxlength: 200,
     },
 
+    city: {
+  type: String,
+  default: "",
+},
+
+interests: [
+  {
+    type: String,
+  },
+],
+
+website: {
+  type: String,
+  default: "",
+},
+
+instagram: {
+  type: String,
+  default: "",
+},
+
     role: {
       type: String,
       enum: ["user", "admin"],
@@ -62,6 +83,30 @@ const userSchema = new mongoose.Schema(
         ref: "Place",
       },
     ],
+
+    followers: [
+  {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+  },
+],
+
+following: [
+  {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+  },
+],
+
+followersCount: {
+  type: Number,
+  default: 0,
+},
+
+followingCount: {
+  type: Number,
+  default: 0,
+},
   },
   {
     timestamps: true,

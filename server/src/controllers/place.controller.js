@@ -1,37 +1,47 @@
 const placeService = require("../services/place.service");
-const cloudinary = require("../config/cloudinary");
-const streamifier = require("streamifier");
+const uploadToCloudinary = require("../utils/uploadToCloudinary");
+const verifyGoogleMapsLocation = require("../utils/locationVerifier");
 
-const uploadToCloudinary = (file) => {
-  return new Promise((resolve, reject) => {
-    const stream = cloudinary.uploader.upload_stream(
-      {
-        folder: "hiddenly/places",
-        resource_type: "image",
-      },
-      (error, result) => {
-        if (error) return reject(error);
-        resolve(result);
-      }
-    );
+// Verify Google Maps Location
+const verifyLocation = async (req, res) => {
+  try {
+    const { googleMapsUrl } = req.body;
 
-    streamifier.createReadStream(file.buffer).pipe(stream);
-  });
+    if (!googleMapsUrl) {
+      return res.status(400).json({
+        success: false,
+        message: "Google Maps link is required",
+      });
+    }
+
+    const location =
+      await verifyGoogleMapsLocation(googleMapsUrl);
+
+    return res.status(200).json({
+      success: true,
+      data: location,
+    });
+  } catch (error) {
+    return res.status(400).json({
+      success: false,
+      message: error.message,
+    });
+  }
 };
 
+// Create Place
 const createPlace = async (req, res) => {
   try {
     let images = [];
 
     if (req.files && req.files.length > 0) {
       const uploadedImages = await Promise.all(
-        req.files.map((file) => uploadToCloudinary(file))
+        req.files.map((file) =>
+          uploadToCloudinary(file, "hiddenly/places")
+        )
       );
 
-      images = uploadedImages.map((image) => ({
-        url: image.secure_url,
-        publicId: image.public_id,
-      }));
+      images = uploadedImages;
     }
 
     const place = await placeService.createPlace(
@@ -53,6 +63,7 @@ const createPlace = async (req, res) => {
   }
 };
 
+// Get All Places
 const getAllPlaces = async (req, res) => {
   try {
     const places = await placeService.getAllPlaces();
@@ -69,6 +80,7 @@ const getAllPlaces = async (req, res) => {
   }
 };
 
+// Search Places
 const searchPlaces = async (req, res) => {
   try {
     const places = await placeService.searchPlaces(req.query);
@@ -85,6 +97,7 @@ const searchPlaces = async (req, res) => {
   }
 };
 
+// Get Place By ID
 const getPlaceById = async (req, res) => {
   try {
     const place = await placeService.getPlaceById(req.params.id);
@@ -96,9 +109,26 @@ const getPlaceById = async (req, res) => {
       });
     }
 
+    let isLiked = false;
+    let isSaved = false;
+
+    if (req.user) {
+      isLiked = place.likedBy?.some(
+        (id) => id.toString() === req.user._id.toString()
+      );
+
+      isSaved = place.savedBy?.some(
+        (id) => id.toString() === req.user._id.toString()
+      );
+    }
+
     return res.status(200).json({
       success: true,
-      data: place,
+      data: {
+        ...place,
+        isLiked,
+        isSaved,
+      },
     });
   } catch (error) {
     return res.status(500).json({
@@ -108,6 +138,7 @@ const getPlaceById = async (req, res) => {
   }
 };
 
+// Update Place
 const updatePlace = async (req, res) => {
   try {
     const place = await placeService.updatePlace(
@@ -129,6 +160,7 @@ const updatePlace = async (req, res) => {
   }
 };
 
+// Delete Place
 const deletePlace = async (req, res) => {
   try {
     await placeService.deletePlace(
@@ -148,17 +180,21 @@ const deletePlace = async (req, res) => {
   }
 };
 
-// ⭐ Save Place
-const savePlace = async (req, res) => {
+// Toggle Save
+const toggleSavePlace = async (req, res) => {
   try {
-    await placeService.savePlace(
-      req.params.id,
-      req.user._id
-    );
+    const result =
+      await placeService.toggleSavePlace(
+        req.params.id,
+        req.user._id
+      );
 
     return res.status(200).json({
       success: true,
-      message: "Place saved successfully",
+      message: result.isSaved
+        ? "Place saved successfully"
+        : "Place removed from saved places",
+      data: result,
     });
   } catch (error) {
     return res.status(400).json({
@@ -168,32 +204,13 @@ const savePlace = async (req, res) => {
   }
 };
 
-// ⭐ Unsave Place
-const unsavePlace = async (req, res) => {
-  try {
-    await placeService.unsavePlace(
-      req.params.id,
-      req.user._id
-    );
-
-    return res.status(200).json({
-      success: true,
-      message: "Place removed from saved places",
-    });
-  } catch (error) {
-    return res.status(400).json({
-      success: false,
-      message: error.message,
-    });
-  }
-};
-
-// ⭐ Get Saved Places
+// Get Saved Places
 const getSavedPlaces = async (req, res) => {
   try {
-    const places = await placeService.getSavedPlaces(
-      req.user._id
-    );
+    const places =
+      await placeService.getSavedPlaces(
+        req.user._id
+      );
 
     return res.status(200).json({
       success: true,
@@ -207,17 +224,21 @@ const getSavedPlaces = async (req, res) => {
   }
 };
 
-// ❤️ Like Place
-const likePlace = async (req, res) => {
+// Toggle Like
+const toggleLikePlace = async (req, res) => {
   try {
-    await placeService.likePlace(
-      req.params.id,
-      req.user._id
-    );
+    const result =
+      await placeService.toggleLikePlace(
+        req.params.id,
+        req.user._id
+      );
 
     return res.status(200).json({
       success: true,
-      message: "Place liked successfully",
+      message: result.isLiked
+        ? "Place liked ❤️"
+        : "Like removed",
+      data: result,
     });
   } catch (error) {
     return res.status(400).json({
@@ -226,49 +247,16 @@ const likePlace = async (req, res) => {
     });
   }
 };
-
-// 💔 Unlike Place
-const unlikePlace = async (req, res) => {
-  try {
-    await placeService.unlikePlace(
-      req.params.id,
-      req.user._id
-    );
-
-    return res.status(200).json({
-      success: true,
-      message: "Place unliked successfully",
-    });
-  } catch (error) {
-    return res.status(400).json({
-      success: false,
-      message: error.message,
-    });
-  }
-};
-
-console.log({
-  createPlace,
-  getAllPlaces,
-  searchPlaces,
-  getPlaceById,
-  updatePlace,
-  deletePlace,
-  savePlace,
-  unsavePlace,
-  getSavedPlaces,
-});
 
 module.exports = {
+  verifyLocation,
   createPlace,
   getAllPlaces,
   searchPlaces,
   getPlaceById,
   updatePlace,
   deletePlace,
-  savePlace,
-  unsavePlace,
+  toggleSavePlace,
   getSavedPlaces,
-  likePlace,
-  unlikePlace,
+  toggleLikePlace,
 };

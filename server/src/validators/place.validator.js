@@ -29,6 +29,11 @@ const createPlaceValidation = [
     .trim()
     .notEmpty()
     .withMessage("State is required"),
+
+  body("googleMapsUrl")
+    .trim()
+    .notEmpty()
+    .withMessage("Google Maps link is required"),
 ];
 
 module.exports = {

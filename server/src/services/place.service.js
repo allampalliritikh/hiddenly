@@ -1,29 +1,127 @@
 const Place = require("../models/place.model");
-const User = require("../models/user.model");
+const Experience = require("../models/experience.model");
+const notificationService = require("./notification.service");
 
-const createPlace = async (placeData, userId, images = []) => {
-  return await Place.create({
+// Create Place
+const createPlace = async (
+  placeData,
+  userId,
+  images = []
+) => {
+  const data = {
     ...placeData,
-    images,
     createdBy: userId,
-  });
+    images,
+  };
+
+  if (
+    placeData.latitude &&
+    placeData.longitude
+  ) {
+    data.location = {
+      latitude: Number(placeData.latitude),
+      longitude: Number(placeData.longitude),
+    };
+
+    delete data.latitude;
+    delete data.longitude;
+  }
+
+  if (typeof placeData.mustTry === "string") {
+    data.mustTry = JSON.parse(placeData.mustTry);
+  }
+
+  if (typeof placeData.hiddenTips === "string") {
+    data.hiddenTips = JSON.parse(placeData.hiddenTips);
+  }
+
+  data.photographyScore = Number(
+    placeData.photographyScore || 5
+  );
+
+  data.googleMapsUrl =
+    placeData.googleMapsUrl || "";
+
+  data.parking =
+    placeData.parking === "true";
+
+  data.wifi =
+    placeData.wifi === "true";
+
+  data.accessibility =
+    placeData.accessibility === "true";
+
+  data.familyFriendly =
+    placeData.familyFriendly === "true";
+
+  data.dateFriendly =
+    placeData.dateFriendly === "true";
+
+  data.petFriendly =
+    placeData.petFriendly === "true";
+
+  return await Place.create(data);
 };
 
+// Get All Places
 const getAllPlaces = async () => {
-  return await Place.find().populate(
+  const places = await Place.find().populate(
     "createdBy",
     "fullName username avatar"
   );
+
+  return places.map((place) => {
+    const obj = place.toObject();
+
+    return {
+      ...obj,
+      likes: obj.likedBy?.length || 0,
+      saves: obj.savedBy?.length || 0,
+    };
+  });
 };
 
+// Search Places
 const searchPlaces = async (query) => {
   const filter = {};
 
-  if (query.name) {
-    filter.name = {
-      $regex: query.name,
-      $options: "i",
-    };
+  if (query.q) {
+    filter.$or = [
+      {
+        name: {
+          $regex: query.q,
+          $options: "i",
+        },
+      },
+      {
+        city: {
+          $regex: query.city || query.q,
+          $options: "i",
+        },
+      },
+      {
+        state: {
+          $regex: query.q,
+          $options: "i",
+        },
+      },
+      {
+        category: {
+          $regex: query.q,
+          $options: "i",
+        },
+      },
+      {
+        description: {
+          $regex: query.q,
+          $options: "i",
+        },
+      },
+    ];
+  }
+
+  if (query.category) {
+    filter.category = query.category;
   }
 
   if (query.city) {
@@ -33,36 +131,83 @@ const searchPlaces = async (query) => {
     };
   }
 
-  if (query.category) {
-    filter.category = query.category;
-  }
-
   if (query.budget) {
     filter.budget = query.budget;
   }
 
-  return await Place.find(filter).populate(
+  const places = await Place.find(filter).populate(
     "createdBy",
     "fullName username avatar"
   );
+
+  return places.map((place) => {
+    const obj = place.toObject();
+
+    return {
+      ...obj,
+      likes: obj.likedBy?.length || 0,
+      saves: obj.savedBy?.length || 0,
+    };
+  });
 };
 
+// Get Place By ID
 const getPlaceById = async (id) => {
-  return await Place.findById(id).populate(
+  const place = await Place.findById(id).populate(
     "createdBy",
     "fullName username avatar"
   );
+
+  if (!place) {
+    return null;
+  }
+
+  const experiences = await Experience.find({
+    place: id,
+  });
+
+  const totalReviews = experiences.length;
+
+  const averageRating =
+    totalReviews > 0
+      ? Number(
+          (
+            experiences.reduce(
+              (sum, exp) => sum + exp.rating,
+              0
+            ) / totalReviews
+          ).toFixed(1)
+        )
+      : 0;
+
+  const obj = place.toObject();
+
+  return {
+    ...obj,
+    averageRating,
+    totalReviews,
+  };
 };
 
-const updatePlace = async (id, data, userId) => {
+// Update Place
+const updatePlace = async (
+  id,
+  data,
+  userId
+) => {
   const place = await Place.findById(id);
 
   if (!place) {
     throw new Error("Place not found");
   }
 
-  if (place.createdBy.toString() !== userId.toString()) {
-    throw new Error("You are not authorized to update this place");
+  if (
+    place.createdBy.toString() !==
+    userId.toString()
+  ) {
+    throw new Error(
+      "You are not authorized to update this place"
+    );
   }
 
   Object.assign(place, data);
@@ -72,15 +217,24 @@ const updatePlace = async (id, data, userId) => {
   return place;
 };
 
-const deletePlace = async (id, userId) => {
+// Delete Place
+const deletePlace = async (
+  id,
+  userId
+) => {
   const place = await Place.findById(id);
 
   if (!place) {
     throw new Error("Place not found");
   }
 
-  if (place.createdBy.toString() !== userId.toString()) {
-    throw new Error("You are not authorized to delete this place");
+  if (
+    place.createdBy.toString() !==
+    userId.toString()
+  ) {
+    throw new Error(
+      "You are not authorized to delete this place"
+    );
   }
 
   await place.deleteOne();
@@ -88,107 +242,89 @@ const deletePlace = async (id, userId) => {
   return true;
 };
 
-// ⭐ Save Place
-const savePlace = async (placeId, userId) => {
+// Toggle Save
+const toggleSavePlace = async (
+  placeId,
+  userId
+) => {
   const place = await Place.findById(placeId);
 
   if (!place) {
     throw new Error("Place not found");
   }
 
-  const user = await User.findById(userId);
-
-  if (user.savedPlaces.includes(placeId)) {
-    throw new Error("Place already saved");
-  }
-
-  user.savedPlaces.push(placeId);
-  place.saves += 1;
-
-  await user.save();
-  await place.save();
-
-  return user;
-};
-
-// ⭐ Unsave Place
-const unsavePlace = async (placeId, userId) => {
-  const place = await Place.findById(placeId);
-
-  if (!place) {
-    throw new Error("Place not found");
-  }
-
-  const user = await User.findById(userId);
-
-  user.savedPlaces = user.savedPlaces.filter(
-    (id) => id.toString() !== placeId
+  const alreadySaved = place.savedBy.some(
+    (id) => id.toString() === userId.toString()
   );
 
-  if (place.saves > 0) {
-    place.saves -= 1;
+  if (alreadySaved) {
+    place.savedBy = place.savedBy.filter(
+      (id) =>
+        id.toString() !== userId.toString()
+    );
+  } else {
+    place.savedBy.push(userId);
   }
 
-  await user.save();
+  place.saves = place.savedBy.length;
+
   await place.save();
 
-  return user;
+  return {
+    saves: place.saves,
+    isSaved: !alreadySaved,
+  };
 };
 
-// ⭐ Get Saved Places
+// Get Saved Places
 const getSavedPlaces = async (userId) => {
-  const user = await User.findById(userId).populate(
-    "savedPlaces"
+  return await Place.find({
+    savedBy: userId,
+  }).populate(
+    "createdBy",
+    "fullName username avatar"
   );
-
-  return user.savedPlaces;
 };
 
-// ❤️ Like Place
-const likePlace = async (placeId, userId) => {
+// Toggle Like
+const toggleLikePlace = async (
+  placeId,
+  userId
+) => {
   const place = await Place.findById(placeId);
 
   if (!place) {
     throw new Error("Place not found");
   }
 
-  const user = await User.findById(userId);
-
-  if (user.likedPlaces.includes(placeId)) {
-    throw new Error("Place already liked");
-  }
-
-  user.likedPlaces.push(placeId);
-  place.likes += 1;
-
-  await user.save();
-  await place.save();
-
-  return place;
-};
-
-// 💔 Unlike Place
-const unlikePlace = async (placeId, userId) => {
-  const place = await Place.findById(placeId);
-
-  if (!place) {
-    throw new Error("Place not found");
-  }
-
-  const user = await User.findById(userId);
-
-  user.likedPlaces = user.likedPlaces.filter(
-    (id) => id.toString() !== placeId
+  const alreadyLiked = place.likedBy.some(
+    (id) => id.toString() === userId.toString()
   );
 
-  if (place.likes > 0) {
-    place.likes -= 1;
+  if (alreadyLiked) {
+    place.likedBy = place.likedBy.filter(
+      (id) =>
+        id.toString() !== userId.toString()
+    );
+  } else {
+    place.likedBy.push(userId);
+
+    await notificationService.createNotification({
+      recipient: place.createdBy,
+      sender: userId,
+      type: "place_like",
+      place: place._id,
+    });
   }
 
-  await user.save();
+  place.likes = place.likedBy.length;
+
   await place.save();
 
-  return place;
+  return {
+    likes: place.likes,
+    isLiked: !alreadyLiked,
+  };
 };
 
 module.exports = {
@@ -198,9 +334,7 @@ module.exports = {
   getPlaceById,
   updatePlace,
   deletePlace,
-  savePlace,
-  unsavePlace,
+  toggleSavePlace,
   getSavedPlaces,
-  likePlace,
-  unlikePlace,
+  toggleLikePlace,
 };

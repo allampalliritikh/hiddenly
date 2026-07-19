@@ -1,0 +1,213 @@
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { FiBell } from "react-icons/fi";
+
+import { notificationService } from "../../services/notification.service";
+
+const NotificationBell = () => {
+  const [notifications, setNotifications] =
+    useState([]);
+
+  const [open, setOpen] =
+    useState(false);
+
+  const dropdownRef = useRef(null);
+
+  const fetchNotifications = async () => {
+    try {
+      const response =
+        await notificationService.getNotifications();
+
+      setNotifications(response.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchNotifications();
+
+    const interval = setInterval(
+      fetchNotifications,
+      10000
+    );
+
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target)
+      ) {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener(
+      "mousedown",
+      handleClickOutside
+    );
+
+    return () =>
+      document.removeEventListener(
+        "mousedown",
+        handleClickOutside
+      );
+  }, []);
+
+  const unreadCount =
+    notifications.filter(
+      (n) => !n.isRead
+    ).length;
+
+  const markAllRead = async () => {
+    try {
+      await notificationService.markAllAsRead();
+
+      setNotifications((prev) =>
+        prev.map((n) => ({
+          ...n,
+          isRead: true,
+        }))
+      );
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const getMessage = (notification) => {
+    switch (notification.type) {
+      case "follow":
+        return "started following you";
+
+      case "place_like":
+        return "liked your place";
+
+      case "experience_like":
+        return "liked your experience";
+
+      case "experience_comment":
+        return "commented on your experience";
+
+      case "comment_reply":
+        return "replied to your comment";
+
+      default:
+        return "sent a notification";
+    }
+  };
+
+  return (
+    <div
+      className="relative"
+      ref={dropdownRef}
+    >
+      <button
+        onClick={() => setOpen(!open)}
+        className="relative"
+      >
+        <FiBell
+          size={23}
+          className="text-white"
+        />
+
+        {unreadCount > 0 && (
+          <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white">
+            {unreadCount}
+          </span>
+        )}
+      </button>
+
+      {open && (
+        <div className="absolute right-0 mt-4 w-96 overflow-hidden rounded-3xl border border-white/10 bg-slate-950 shadow-2xl">
+
+          <div className="flex items-center justify-between border-b border-white/10 p-4">
+
+            <h3 className="text-lg font-bold text-white">
+              Notifications
+            </h3>
+
+            <button
+              onClick={markAllRead}
+              className="text-sm text-cyan-400"
+            >
+              Mark all read
+            </button>
+
+          </div>
+
+          <div className="max-h-96 overflow-y-auto">
+
+            {notifications.length === 0 ? (
+              <div className="p-8 text-center text-slate-400">
+                No notifications
+              </div>
+            ) : (
+              notifications.map(
+                (notification) => (
+                  <Link
+                    key={notification._id}
+                    to={`/profile/${notification.sender.username}`}
+                    onClick={() =>
+                      setOpen(false)
+                    }
+                    className={`block border-b border-white/5 p-4 transition hover:bg-white/5 ${
+                      !notification.isRead
+                        ? "bg-cyan-500/5"
+                        : ""
+                    }`}
+                  >
+                    <div className="flex gap-3">
+
+                      {notification.sender.avatar ? (
+                        <img
+                          src={
+                            notification.sender
+                              .avatar
+                          }
+                          alt=""
+                          className="h-11 w-11 rounded-full object-cover"
+                        />
+                      ) : (
+                        <div className="h-11 w-11 rounded-full bg-cyan-500" />
+                      )}
+
+                      <div>
+
+                        <p className="text-sm text-white">
+                          <span className="font-semibold">
+                            {
+                              notification.sender
+                                .fullName
+                            }
+                          </span>{" "}
+                          {getMessage(
+                            notification
+                          )}
+                        </p>
+
+                        <p className="mt-1 text-xs text-slate-500">
+                          {new Date(
+                            notification.createdAt
+                          ).toLocaleString()}
+                        </p>
+
+                      </div>
+
+                    </div>
+                  </Link>
+                )
+              )
+            )}
+
+          </div>
+
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default NotificationBell;

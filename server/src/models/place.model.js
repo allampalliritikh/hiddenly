@@ -63,6 +63,10 @@ const placeSchema = new mongoose.Schema(
       latitude: Number,
       longitude: Number,
     },
+    googleMapsUrl: {
+  type: String,
+  default: "",
+},
 
     budget: {
       type: String,
@@ -140,15 +144,29 @@ const placeSchema = new mongoose.Schema(
       required: true,
     },
 
+    savedBy: [
+  {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+  },
+],
+
     isVerified: {
       type: Boolean,
       default: false,
     },
 
-    likes: {
-      type: Number,
-      default: 0,
-    },
+    likedBy: [
+  {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+  },
+],
+
+likes: {
+  type: Number,
+  default: 0,
+},
 
     saves: {
       type: Number,

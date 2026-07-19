@@ -7,6 +7,10 @@ const placeRoutes = require("./routes/place.routes");
 const experienceRoutes = require("./routes/experience.routes");
 const authRoutes = require("./routes/auth.routes");
 const uploadRoutes = require("./routes/upload.routes");
+const userRoutes = require("./routes/user.routes");
+const commentRoutes = require("./routes/comment.routes");
+const notificationRoutes = require("./routes/notification.routes");
+const replyRoutes = require("./routes/reply.routes");
 
 const app = express();
 
@@ -23,6 +27,10 @@ app.use("/api/auth", authRoutes);
 app.use("/api/places", placeRoutes);
 app.use("/api/experiences", experienceRoutes);
 app.use("/api/upload", uploadRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/comments", commentRoutes);
+app.use("/api/notifications", notificationRoutes);
+app.use("/api/replies", replyRoutes);
 
 // Health Check Route
 app.get("/", (req, res) => {

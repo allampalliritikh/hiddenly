@@ -16,6 +16,21 @@ const createExperienceValidation = [
     .withMessage("Story is required"),
 ];
 
+const updateExperienceValidation = [
+  body("title")
+    .optional()
+    .trim()
+    .notEmpty()
+    .withMessage("Title cannot be empty"),
+
+  body("story")
+    .optional()
+    .trim()
+    .notEmpty()
+    .withMessage("Story cannot be empty"),
+];
+
 module.exports = {
   createExperienceValidation,
+  updateExperienceValidation,
 };
