@@ -11,6 +11,7 @@ import Profile from "../pages/Profile/Profile";
 import AddPlace from "../pages/AddPlace/AddPlace";
 import Notifications from "../pages/Notifications/Notifications";
 import ExploreMap from "../pages/ExploreMap";
+import EditProfile from "../pages/Profile/EditProfile";
 
 import ProtectedRoute from "./ProtectedRoute";
 
@@ -28,6 +29,15 @@ function AppRoutes() {
           />
 
           <Route path="/map" element={<ExploreMap />} />
+
+          <Route
+  path="/profile/edit"
+  element={
+    <ProtectedRoute>
+      <EditProfile />
+    </ProtectedRoute>
+  }
+/>
 
           <Route
             path="/place/:id"
@@ -61,6 +71,15 @@ function AppRoutes() {
             }
           />
         </Route>
+
+        <Route
+  path="/place/:id/edit"
+  element={
+    <ProtectedRoute>
+      <AddPlace />
+    </ProtectedRoute>
+  }
+/>
 
         {/* Auth Routes */}
         <Route

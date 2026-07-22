@@ -141,10 +141,23 @@ const getPlaceById = async (req, res) => {
 // Update Place
 const updatePlace = async (req, res) => {
   try {
+    let newImages = [];
+
+    if (req.files && req.files.length > 0) {
+      const uploadedImages = await Promise.all(
+        req.files.map((file) =>
+          uploadToCloudinary(file, "hiddenly/places")
+        )
+      );
+
+      newImages = uploadedImages;
+    }
+
     const place = await placeService.updatePlace(
       req.params.id,
       req.body,
-      req.user._id
+      req.user._id,
+      newImages
     );
 
     return res.status(200).json({

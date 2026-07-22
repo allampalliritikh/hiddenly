@@ -70,15 +70,39 @@ const getAllPlaces = async () => {
     "fullName username avatar"
   );
 
-  return places.map((place) => {
-    const obj = place.toObject();
+  const placesWithStats = await Promise.all(
+    places.map(async (place) => {
+      const experiences = await Experience.find({
+        place: place._id,
+      });
 
-    return {
-      ...obj,
-      likes: obj.likedBy?.length || 0,
-      saves: obj.savedBy?.length || 0,
-    };
-  });
+      const totalReviews = experiences.length;
+
+      const averageRating =
+        totalReviews > 0
+          ? Number(
+              (
+                experiences.reduce(
+                  (sum, exp) => sum + exp.rating,
+                  0
+                ) / totalReviews
+              ).toFixed(1)
+            )
+          : 0;
+
+      const obj = place.toObject();
+
+      return {
+        ...obj,
+        averageRating,
+        totalReviews,
+        likes: obj.likedBy?.length || 0,
+        saves: obj.savedBy?.length || 0,
+      };
+    })
+  );
+
+  return placesWithStats;
 };
 
 // Search Places
@@ -140,15 +164,39 @@ const searchPlaces = async (query) => {
     "fullName username avatar"
   );
 
-  return places.map((place) => {
-    const obj = place.toObject();
+  const placesWithStats = await Promise.all(
+    places.map(async (place) => {
+      const experiences = await Experience.find({
+        place: place._id,
+      });
 
-    return {
-      ...obj,
-      likes: obj.likedBy?.length || 0,
-      saves: obj.savedBy?.length || 0,
-    };
-  });
+      const totalReviews = experiences.length;
+
+      const averageRating =
+        totalReviews > 0
+          ? Number(
+              (
+                experiences.reduce(
+                  (sum, exp) => sum + exp.rating,
+                  0
+                ) / totalReviews
+              ).toFixed(1)
+            )
+          : 0;
+
+      const obj = place.toObject();
+
+      return {
+        ...obj,
+        averageRating,
+        totalReviews,
+        likes: obj.likedBy?.length || 0,
+        saves: obj.savedBy?.length || 0,
+      };
+    })
+  );
+
+  return placesWithStats;
 };
 
 // Get Place By ID
@@ -193,7 +241,8 @@ const getPlaceById = async (id) => {
 const updatePlace = async (
   id,
   data,
-  userId
+  userId,
+  newImages = []
 ) => {
   const place = await Place.findById(id);
 
@@ -201,20 +250,77 @@ const updatePlace = async (
     throw new Error("Place not found");
   }
 
-  if (
-    place.createdBy.toString() !==
-    userId.toString()
-  ) {
+  if (place.createdBy.toString() !== userId.toString()) {
     throw new Error(
       "You are not authorized to update this place"
     );
   }
 
-  Object.assign(place, data);
+  place.name = data.name;
+  place.category = data.category;
+  place.description = data.description;
+  place.address = data.address;
+  place.city = data.city;
+  place.state = data.state;
+  place.country = data.country;
+
+  place.budget = data.budget;
+  place.bestTime = data.bestTime;
+
+  place.googleMapsUrl = data.googleMapsUrl || "";
+
+  place.photographyScore = Number(
+    data.photographyScore || 5
+  );
+
+  place.parking = data.parking === "true";
+  place.wifi = data.wifi === "true";
+  place.accessibility =
+    data.accessibility === "true";
+  place.familyFriendly =
+    data.familyFriendly === "true";
+  place.dateFriendly =
+    data.dateFriendly === "true";
+  place.petFriendly =
+    data.petFriendly === "true";
+
+  place.mustTry =
+    typeof data.mustTry === "string"
+      ? JSON.parse(data.mustTry)
+      : data.mustTry || [];
+
+  place.hiddenTips =
+    typeof data.hiddenTips === "string"
+      ? JSON.parse(data.hiddenTips)
+      : data.hiddenTips || [];
+
+  if (data.latitude && data.longitude) {
+    place.location = {
+      latitude: Number(data.latitude),
+      longitude: Number(data.longitude),
+    };
+  }
+
+let existingImages = [];
+
+if (data.existingImages) {
+  existingImages =
+    typeof data.existingImages === "string"
+      ? JSON.parse(data.existingImages)
+      : data.existingImages;
+}
+
+place.images = [
+  ...existingImages,
+  ...newImages,
+];
 
   await place.save();
 
-  return place;
+  return await Place.findById(id).populate(
+    "createdBy",
+    "fullName username avatar"
+  );
 };
 
 // Delete Place

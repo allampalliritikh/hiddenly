@@ -14,6 +14,7 @@ import HiddenTipsCard from "./HiddenTipsCard";
 import CreatorCard from "./CreatorCard";
 import ExperienceList from "./ExperienceList";
 import AddExperienceForm from "./AddExperienceForm";
+import MapCard from "./MapCard";
 
 const Place = () => {
   const { id } = useParams();
@@ -72,6 +73,7 @@ const Place = () => {
       </div>
     );
   }
+console.log(place);
 
   return (
     <section className="mx-auto max-w-7xl px-6 py-12">
@@ -90,6 +92,8 @@ const Place = () => {
       <AboutCard description={place.description} />
 
       <QuickInfoCard place={place} />
+
+      <MapCard place={place} />
 
       <FeaturesCard place={place} />
 

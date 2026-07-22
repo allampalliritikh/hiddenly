@@ -3,7 +3,8 @@ const Place = require("../models/place.model");
 const Experience = require("../models/experience.model");
 const userService = require("../services/user.service");
 
-// Get User Profile
+// ================= GET PROFILE =================
+
 const getUserProfile = async (req, res) => {
   try {
     const { username } = req.params;
@@ -64,7 +65,8 @@ const getUserProfile = async (req, res) => {
   }
 };
 
-// Follow / Unfollow User
+// ================= FOLLOW =================
+
 const toggleFollowUser = async (req, res) => {
   try {
     const result =
@@ -85,7 +87,77 @@ const toggleFollowUser = async (req, res) => {
   }
 };
 
+// ================= FOLLOWERS LIST =================
+
+const getFollowers = async (req, res) => {
+  try {
+    const followers =
+      await userService.getFollowers(
+        req.params.username,
+        req.user?._id
+      );
+
+    return res.status(200).json({
+      success: true,
+      data: followers,
+    });
+  } catch (error) {
+    return res.status(404).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// ================= FOLLOWING LIST =================
+
+const getFollowing = async (req, res) => {
+  try {
+    const following =
+      await userService.getFollowing(
+        req.params.username,
+        req.user?._id
+      );
+
+    return res.status(200).json({
+      success: true,
+      data: following,
+    });
+  } catch (error) {
+    return res.status(404).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// ================= UPDATE PROFILE =================
+
+const updateProfile = async (req, res) => {
+  try {
+    const updatedUser =
+      await userService.updateProfile(
+        req.user._id,
+        req.body
+      );
+
+    return res.status(200).json({
+      success: true,
+      message: "Profile updated successfully",
+      data: updatedUser,
+    });
+  } catch (error) {
+    return res.status(400).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
 module.exports = {
   getUserProfile,
   toggleFollowUser,
+  updateProfile,
+  getFollowers,
+  getFollowing,
 };

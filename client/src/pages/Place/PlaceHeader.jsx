@@ -2,103 +2,135 @@ import {
   FiMapPin,
   FiHeart,
   FiBookmark,
-  FiShare2,
   FiEye,
-  FiCamera,
   FiClock,
+  FiStar,
+  FiTag,
+  FiCamera,
 } from "react-icons/fi";
+
+const StatCard = ({
+  icon,
+  title,
+  value,
+  subtitle,
+  color = "text-cyan-400",
+}) => (
+  <div className="min-h-[120px] rounded-2xl border border-white/10 bg-slate-800/60 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/30 hover:bg-slate-800">
+    <div className={`mb-3 flex items-center gap-2 ${color}`}>
+      {icon}
+      <span className="text-sm font-medium">
+        {title}
+      </span>
+    </div>
+
+    <p className="truncate text-2xl font-bold text-white">
+      {value}
+    </p>
+
+    {subtitle && (
+      <p className="mt-1 truncate text-xs text-slate-400">
+        {subtitle}
+      </p>
+    )}
+  </div>
+);
 
 const PlaceHeader = ({ place }) => {
   return (
-    <div className="mb-8">
-      <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+    <section className="mb-10 rounded-3xl border border-white/10 bg-slate-900/60 p-8 backdrop-blur-xl">
 
-        {/* Left Section */}
-        <div>
+      {/* Top */}
 
-          <div className="mb-4 flex flex-wrap gap-3">
-            <span className="rounded-full bg-cyan-500/15 px-4 py-2 text-sm font-semibold text-cyan-400">
-              {place.category}
-            </span>
+      <div className="flex flex-wrap items-center gap-3">
 
-            <span className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white">
-              ₹ {place.budget}
-            </span>
-          </div>
+        <span className="flex items-center gap-2 rounded-full bg-cyan-500/15 px-4 py-2 text-sm font-semibold text-cyan-400">
+          <FiTag />
+          {place.category || "Other"}
+        </span>
 
-          <h1 className="text-5xl font-bold text-white">
-            {place.name}
-          </h1>
+        {place.budget && (
+          <span className="rounded-full bg-green-500/15 px-4 py-2 text-sm font-semibold text-green-400">
+            ₹ {place.budget}
+          </span>
+        )}
 
-          <div className="mt-5 flex flex-wrap items-center gap-6 text-slate-300">
+      </div>
 
-            <div className="flex items-center gap-2">
-              <FiMapPin />
-              <span>
-                {place.city}, {place.state}
-              </span>
-            </div>
+      {/* Title */}
 
-            <div className="flex items-center gap-2">
-              <FiClock />
-              <span>{place.bestTime}</span>
-            </div>
+      <h1 className="mt-6 text-4xl font-black tracking-tight text-white md:text-5xl lg:text-6xl">
+        {place.name}
+      </h1>
 
-            <div className="flex items-center gap-2">
-              ⭐
-              <span>{place.averageRating || 0} ({place.totalReviews || 0} Reviews)</span>
-            </div>
+      {/* Location */}
 
-            <div className="flex items-center gap-2">
-              <FiHeart />
-              <span>{place.likes || 0} Likes</span>
-            </div>
+      <div className="mt-5 flex flex-wrap items-center gap-3 text-slate-400">
 
-            <div className="flex items-center gap-2">
-              <FiBookmark />
-              <span>{place.saves || 0} Saves</span>
-            </div>
+        <div className="flex items-center gap-2">
 
-            <div className="flex items-center gap-2">
-              <FiEye />
-              <span>{place.views || 0} Views</span>
-            </div>
+          <FiMapPin className="text-cyan-400" />
 
-          </div>
-
-        </div>
-
-        {/* Right Buttons */}
-        <div className="flex gap-4">
-
-          <button
-            className={`rounded-2xl border border-white/10 p-4 transition ${
-              place.isLiked
-                ? "bg-rose-500 text-white"
-                : "bg-white/5 text-white hover:bg-white/10"
-            }`}
-          >
-            <FiHeart size={22} />
-          </button>
-
-          <button
-            className={`rounded-2xl border border-white/10 p-4 transition ${
-              place.isSaved
-                ? "bg-cyan-500 text-slate-950"
-                : "bg-white/5 text-white hover:bg-white/10"
-            }`}
-          >
-            <FiBookmark size={22} />
-          </button>
-
-          <button className="rounded-2xl border border-white/10 bg-white/5 p-4 text-white transition hover:bg-white/10">
-            <FiShare2 size={22} />
-          </button>
+          <span className="text-lg">
+            {place.city}
+            {place.state ? `, ${place.state}` : ""}
+            {place.country ? `, ${place.country}` : ""}
+          </span>
 
         </div>
 
       </div>
-    </div>
+
+      {/* Stats */}
+
+      <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+
+        <StatCard
+          icon={<FiStar />}
+          title="Rating"
+          value={place.averageRating ?? 0}
+          subtitle={`${place.totalReviews ?? 0} Reviews`}
+          color="text-yellow-400"
+        />
+
+        <StatCard
+          icon={<FiClock />}
+          title="Best Time"
+          value={place.bestTime || "Anytime"}
+          color="text-blue-400"
+        />
+
+        <StatCard
+          icon={<FiHeart />}
+          title="Likes"
+          value={place.likes || 0}
+          color="text-rose-400"
+        />
+
+        <StatCard
+          icon={<FiBookmark />}
+          title="Saves"
+          value={place.saves || 0}
+          color="text-cyan-400"
+        />
+
+        <StatCard
+          icon={<FiEye />}
+          title="Views"
+          value={place.views || 0}
+          color="text-violet-400"
+        />
+
+        <StatCard
+          icon={<FiCamera />}
+          title="Photos"
+          value={place.images?.length || 0}
+          color="text-green-400"
+        />
+
+      </div>
+
+    </section>
   );
 };
 

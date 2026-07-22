@@ -1,4 +1,9 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 
 const AuthContext = createContext();
 
@@ -8,19 +13,28 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const storedToken = localStorage.getItem("token");
-    const storedUser = localStorage.getItem("user");
+    try {
+      const storedToken = localStorage.getItem("token");
+      const storedUser = localStorage.getItem("user");
 
-    if (storedToken) {
-      setToken(storedToken);
+      if (storedToken) {
+        setToken(storedToken);
+      }
+
+      if (storedUser) {
+        setUser(JSON.parse(storedUser));
+      }
+    } catch (err) {
+      console.error("Failed to load auth data:", err);
+
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+    } finally {
+      setLoading(false);
     }
-
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-    }
-
-    setLoading(false);
   }, []);
+
+  // ================= LOGIN =================
 
   const login = (userData, jwtToken) => {
     localStorage.setItem("token", jwtToken);
@@ -29,6 +43,15 @@ export const AuthProvider = ({ children }) => {
     setUser(userData);
     setToken(jwtToken);
   };
+
+  // ================= UPDATE USER =================
+
+  const updateUser = (userData) => {
+    localStorage.setItem("user", JSON.stringify(userData));
+    setUser(userData);
+  };
+
+  // ================= LOGOUT =================
 
   const logout = () => {
     localStorage.removeItem("token");
@@ -46,7 +69,8 @@ export const AuthProvider = ({ children }) => {
         loading,
         login,
         logout,
-        isAuthenticated: !!token,
+        updateUser,
+        isAuthenticated: Boolean(token),
       }}
     >
       {children}
@@ -54,4 +78,6 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
-export const useAuth = () => useContext(AuthContext);
+export const useAuth = () => {
+  return useContext(AuthContext);
+};

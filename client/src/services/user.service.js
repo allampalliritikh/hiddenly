@@ -13,4 +13,29 @@ export const userService = {
 
     return response.data;
   },
+
+  updateProfile: async (data) => {
+    const response = await api.put(
+      "/users/profile",
+      data
+    );
+
+    return response.data;
+  },
+
+  getFollowers: async (username) => {
+    const response = await api.get(
+      `/users/${username}/followers`
+    );
+
+    return response.data;
+  },
+
+  getFollowing: async (username) => {
+    const response = await api.get(
+      `/users/${username}/following`
+    );
+
+    return response.data;
+  },
 };
