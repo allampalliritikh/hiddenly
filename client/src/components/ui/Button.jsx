@@ -1,12 +1,12 @@
 const variants = {
   primary:
-    "bg-cyan-500 text-slate-950 hover:bg-cyan-400",
+    "bg-blue-600 text-white shadow-sm hover:bg-blue-700 hover:shadow",
 
   secondary:
-    "border border-cyan-400/30 bg-transparent text-cyan-400 hover:bg-cyan-500 hover:text-slate-950",
+    "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50",
 
   ghost:
-    "bg-white/5 text-white hover:bg-white/10",
+    "bg-slate-100 text-slate-700 hover:bg-slate-200",
 };
 
 const sizes = {
@@ -30,7 +30,7 @@ const Button = ({
         inline-flex
         items-center
         justify-center
-        rounded-xl
+        rounded-full
         font-semibold
         transition-all
         duration-300

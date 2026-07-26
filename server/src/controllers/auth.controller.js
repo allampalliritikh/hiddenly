@@ -1,4 +1,5 @@
 const authService = require("../services/auth.service");
+const { sendEmail } = require("../utils/email.util");
 
 const registerUser = async (req, res) => {
   try {
@@ -7,10 +8,13 @@ const registerUser = async (req, res) => {
       req.file
     );
 
+    const { verificationRawToken, ...responseData } =
+      result;
+
     return res.status(201).json({
       success: true,
       message: "User registered successfully",
-      ...result,
+      ...responseData,
     });
   } catch (error) {
     return res.status(400).json({
@@ -53,8 +57,136 @@ const getMe = async (req, res) => {
   }
 };
 
+// ================= FORGOT PASSWORD =================
+
+const forgotPassword = async (req, res) => {
+  try {
+    const { email } = req.body;
+
+    const { rawToken } =
+      await authService.forgotPassword(email);
+
+    // Always respond the same way whether or not the
+    // email exists — prevents account enumeration.
+    if (rawToken) {
+      const clientUrl =
+        process.env.CLIENT_URL ||
+        "http://localhost:5173";
+
+      const resetUrl = `${clientUrl}/reset-password/${rawToken}`;
+
+      await sendEmail({
+        to: email,
+        subject: "Reset your Hiddenly password",
+        html: `
+          <p>You requested a password reset.</p>
+          <p><a href="${resetUrl}">Click here to reset your password</a></p>
+          <p>This link expires in 30 minutes. If you didn't request this, you can safely ignore this email.</p>
+        `,
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message:
+        "If an account with that email exists, a reset link has been sent.",
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// ================= RESET PASSWORD =================
+
+const resetPassword = async (req, res) => {
+  try {
+    const { token } = req.params;
+    const { password } = req.body;
+
+    const result = await authService.resetPassword(
+      token,
+      password
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Password reset successfully",
+      ...result,
+    });
+  } catch (error) {
+    return res.status(400).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// ================= VERIFY EMAIL =================
+
+const verifyEmail = async (req, res) => {
+  try {
+    const { token } = req.params;
+
+    await authService.verifyEmail(token);
+
+    return res.status(200).json({
+      success: true,
+      message: "Email verified successfully!",
+    });
+  } catch (error) {
+    return res.status(400).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// ================= RESEND VERIFICATION =================
+
+const resendVerification = async (req, res) => {
+  try {
+    const { rawToken, email } =
+      await authService.resendVerification(
+        req.user._id
+      );
+
+    const clientUrl =
+      process.env.CLIENT_URL ||
+      "http://localhost:5173";
+
+    const verifyUrl = `${clientUrl}/verify-email/${rawToken}`;
+
+    await sendEmail({
+      to: email,
+      subject: "Verify your Hiddenly email",
+      html: `
+        <p>Here's your new verification link:</p>
+        <p><a href="${verifyUrl}">Click here to verify your email</a></p>
+        <p>This link expires in 24 hours.</p>
+      `,
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Verification email sent.",
+    });
+  } catch (error) {
+    return res.status(400).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
 module.exports = {
   registerUser,
   loginUser,
   getMe,
+  forgotPassword,
+  resetPassword,
+  verifyEmail,
+  resendVerification,
 };

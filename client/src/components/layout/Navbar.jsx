@@ -1,14 +1,18 @@
+import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { HiOutlineMap, HiOutlinePlusCircle } from "react-icons/hi2";
-import { FiLogOut, FiUser } from "react-icons/fi";
+import { FiLogOut, FiUser, FiSearch, FiFolder, FiShield } from "react-icons/fi";
 
 import { useAuth } from "../../context/AuthContext";
 import NotificationBell from "../common/NotificationBell";
+import GlobalSearchModal from "../common/GlobalSearchModal";
 
 function Navbar() {
   const navigate = useNavigate();
 
   const { user, isAuthenticated, logout } = useAuth();
+
+  const [showSearch, setShowSearch] = useState(false);
 
   const handleLogout = () => {
     logout();
@@ -16,23 +20,31 @@ function Navbar() {
   };
 
   const navClass = ({ isActive }) =>
-    `flex items-center gap-2 rounded-xl px-3 py-2 transition ${
+    `flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition ${
       isActive
-        ? "bg-cyan-500/15 text-cyan-400"
-        : "text-slate-300 hover:bg-white/5 hover:text-white"
+        ? "bg-blue-50 text-blue-600"
+        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
     }`;
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/80 backdrop-blur-lg">
+    <nav className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-lg">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         <Link
           to="/"
-          className="text-2xl font-bold tracking-tight text-cyan-400"
+          className="text-2xl font-bold tracking-tight text-blue-600"
         >
           Hiddenly
         </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={() => setShowSearch(true)}
+            className="flex items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-700"
+          >
+            <FiSearch size={16} />
+            Search
+          </button>
+
           <NavLink to="/" className={navClass}>
             Home
           </NavLink>
@@ -60,7 +72,7 @@ function Navbar() {
 
               <NavLink
                 to="/register"
-                className="ml-2 rounded-xl bg-cyan-500 px-4 py-2 font-semibold text-slate-950 transition hover:bg-cyan-400"
+                className="ml-2 rounded-full bg-blue-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 hover:shadow"
               >
                 Register
               </NavLink>
@@ -68,6 +80,18 @@ function Navbar() {
           ) : (
             <>
               <NotificationBell />
+
+              <NavLink to="/collections" className={navClass}>
+                <FiFolder size={18} />
+                Collections
+              </NavLink>
+
+              {user?.role === "admin" && (
+                <NavLink to="/admin" className={navClass}>
+                  <FiShield size={18} />
+                  Admin
+                </NavLink>
+              )}
 
               <NavLink
                 to={`/profile/${user.username}`}
@@ -79,7 +103,7 @@ function Navbar() {
 
               <button
                 onClick={handleLogout}
-                className="ml-2 flex items-center gap-2 rounded-xl border border-red-500 px-4 py-2 text-red-400 transition hover:bg-red-500 hover:text-white"
+                className="ml-2 flex items-center gap-2 rounded-full border border-red-200 px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50"
               >
                 <FiLogOut size={18} />
                 Logout
@@ -88,6 +112,12 @@ function Navbar() {
           )}
         </div>
       </div>
+
+      {showSearch && (
+        <GlobalSearchModal
+          onClose={() => setShowSearch(false)}
+        />
+      )}
     </nav>
   );
 }

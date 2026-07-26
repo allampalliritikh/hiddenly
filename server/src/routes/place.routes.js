@@ -3,8 +3,11 @@ const express = require("express");
 const {
   createPlace,
   getAllPlaces,
+  explorePlaces,
   searchPlaces,
   getPlaceById,
+  getSimilarPlaces,
+  getNearbyPlaces,
   updatePlace,
   deletePlace,
   toggleSavePlace,
@@ -40,6 +43,8 @@ router.post(
   protect,
   verifyLocation
 );
+router.get("/explore", explorePlaces);
+router.get("/nearby", getNearbyPlaces);
 router.get("/search", searchPlaces);
 
 // Saved Places
@@ -64,6 +69,9 @@ router.post(
 
 // Get All Places
 router.get("/", getAllPlaces);
+
+// Similar Places
+router.get("/:id/similar", getSimilarPlaces);
 
 // Get Single Place
 router.get(

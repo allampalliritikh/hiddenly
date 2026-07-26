@@ -71,7 +71,7 @@ const ExperienceList = forwardRef(
 
     if (loading) {
       return (
-        <div className="mt-10 text-center text-slate-400">
+        <div className="mt-10 text-center text-slate-500">
           Loading experiences...
         </div>
       );
@@ -79,17 +79,17 @@ const ExperienceList = forwardRef(
 
     return (
       <section className="mt-14">
-        <h2 className="mb-8 text-3xl font-bold text-white">
+        <h2 className="mb-8 text-3xl font-bold text-slate-900">
           Community Experiences
         </h2>
 
         {experiences.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-white/10 p-10 text-center">
-            <h2 className="text-2xl font-bold text-white">
+          <div className="rounded-3xl border border-dashed border-slate-200 bg-white p-10 text-center">
+            <h2 className="text-2xl font-bold text-slate-900">
               No Experiences Yet
             </h2>
 
-            <p className="mt-3 text-slate-400">
+            <p className="mt-3 text-slate-500">
               Be the first person to share your
               experience.
             </p>

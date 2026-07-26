@@ -18,12 +18,12 @@ const PlaceGrid = ({
 
   if (error) {
     return (
-      <div className="rounded-3xl border border-red-500/20 bg-red-500/5 p-10 text-center">
-        <h3 className="text-xl font-semibold text-red-400">
+      <div className="rounded-3xl border border-red-100 bg-red-50 p-10 text-center">
+        <h3 className="text-xl font-semibold text-red-600">
           Failed to load places
         </h3>
 
-        <p className="mt-2 text-slate-400">
+        <p className="mt-2 text-slate-500">
           Please try again in a few moments.
         </p>
       </div>
@@ -32,12 +32,12 @@ const PlaceGrid = ({
 
   if (!places.length) {
     return (
-      <div className="rounded-3xl border border-white/10 bg-white/5 p-12 text-center">
-        <h3 className="text-2xl font-semibold text-white">
+      <div className="rounded-3xl border border-slate-200 bg-white p-12 text-center">
+        <h3 className="text-2xl font-semibold text-slate-900">
           No places found
         </h3>
 
-        <p className="mt-3 text-slate-400">
+        <p className="mt-3 text-slate-500">
           Try searching for another category or location.
         </p>
       </div>

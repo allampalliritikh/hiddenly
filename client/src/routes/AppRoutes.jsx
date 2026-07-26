@@ -6,12 +6,18 @@ import Home from "../pages/Home/Home";
 import Explore from "../pages/Explore/Explore";
 import Place from "../pages/Place/Place";
 import Login from "../pages/Login/Login";
+import ForgotPassword from "../pages/Login/ForgotPassword";
+import ResetPassword from "../pages/Login/ResetPassword";
 import Register from "../pages/Register/Register";
 import Profile from "../pages/Profile/Profile";
 import AddPlace from "../pages/AddPlace/AddPlace";
 import Notifications from "../pages/Notifications/Notifications";
 import ExploreMap from "../pages/ExploreMap";
 import EditProfile from "../pages/Profile/EditProfile";
+import SearchResults from "../pages/Search/SearchResults";
+import Collections from "../pages/Collections/Collections";
+import CollectionDetail from "../pages/Collections/CollectionDetail";
+import AdminPanel from "../pages/Admin/AdminPanel";
 
 import ProtectedRoute from "./ProtectedRoute";
 
@@ -29,6 +35,30 @@ function AppRoutes() {
           />
 
           <Route path="/map" element={<ExploreMap />} />
+
+          <Route
+            path="/search"
+            element={<SearchResults />}
+          />
+
+          <Route
+            path="/collections"
+            element={
+              <ProtectedRoute>
+                <Collections />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/collections/:id"
+            element={<CollectionDetail />}
+          />
+
+          <Route
+            path="/admin"
+            element={<AdminPanel />}
+          />
 
           <Route
   path="/profile/edit"
@@ -85,6 +115,16 @@ function AppRoutes() {
         <Route
           path="/login"
           element={<Login />}
+        />
+
+        <Route
+          path="/forgot-password"
+          element={<ForgotPassword />}
+        />
+
+        <Route
+          path="/reset-password/:token"
+          element={<ResetPassword />}
         />
 
         <Route

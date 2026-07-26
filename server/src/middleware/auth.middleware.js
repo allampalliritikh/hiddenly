@@ -33,6 +33,14 @@ const protect = async (req, res, next) => {
       });
     }
 
+    if (req.user.isBanned) {
+      return res.status(403).json({
+        success: false,
+        message:
+          "Your account has been suspended. Contact support if you believe this is a mistake.",
+      });
+    }
+
     next();
   } catch (error) {
   console.log(error);

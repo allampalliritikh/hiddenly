@@ -285,27 +285,27 @@ navigate(`/place/${placeId}`);
 };
 
   return (
-    <div className="min-h-screen bg-slate-950 py-10">
+    <div className="min-h-screen bg-slate-50 py-10">
       <div className="mx-auto max-w-5xl px-6">
         <div className="mb-10">
-          <h1 className="text-4xl font-bold text-white">
+          <h1 className="text-4xl font-bold text-slate-900">
   {isEditMode
     ? "Edit Hidden Place"
     : "Add a Hidden Place"}
 </h1>
 
-          <p className="mt-3 text-slate-400">
+          <p className="mt-3 text-slate-500">
   {isEditMode
     ? "Update your place details."
     : "Share an amazing local spot with the Hiddenly community."}
 </p>
         </div>
 
-        <div className="rounded-3xl border border-white/10 bg-slate-900/60 p-8 shadow-2xl backdrop-blur">
+        <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/50">
           <form onSubmit={handleSubmit} className="space-y-8">
             {/* Basic Information */}
             <section>
-              <h2 className="mb-5 flex items-center gap-2 text-xl font-semibold text-white">
+              <h2 className="mb-5 flex items-center gap-2 text-xl font-semibold text-slate-900">
                 <FiInfo />
                 Basic Information
               </h2>
@@ -318,14 +318,14 @@ navigate(`/place/${placeId}`);
                   type="text"
                   placeholder="Place Name"
                   readOnly={locationVerified}
-                  className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none focus:border-cyan-500"
+                  className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
 
                 <select
                   name="category"
                   value={formData.category}
                   onChange={handleChange}
-                  className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none focus:border-cyan-500"
+                  className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 >
                   <option value="">Choose Category</option>
                   <option>Cafe</option>
@@ -348,14 +348,14 @@ navigate(`/place/${placeId}`);
                   onChange={handleChange}
                   rows={5}
                   placeholder="Describe this place..."
-                  className="col-span-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none focus:border-cyan-500"
+                  className="col-span-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
               </div>
             </section>
 
             {/* Address */}
             <section>
-              <h2 className="mb-5 flex items-center gap-2 text-xl font-semibold text-white">
+              <h2 className="mb-5 flex items-center gap-2 text-xl font-semibold text-slate-900">
                 <FiMapPin />
                 Address
               </h2>
@@ -366,7 +366,7 @@ navigate(`/place/${placeId}`);
                   value={formData.address}
                   onChange={handleChange}
                   placeholder="Address"
-                  className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white"
+                  className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900"
                 />
 
                 <input
@@ -374,7 +374,7 @@ navigate(`/place/${placeId}`);
                   value={formData.city}
                   onChange={handleChange}
                   placeholder="City"
-                  className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white"
+                  className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900"
                 />
 
                 <input
@@ -382,7 +382,7 @@ navigate(`/place/${placeId}`);
                   value={formData.state}
                   onChange={handleChange}
                   placeholder="State"
-                  className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white"
+                  className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900"
                 />
 
                 <input
@@ -390,29 +390,29 @@ navigate(`/place/${placeId}`);
                   value={formData.country}
                   onChange={handleChange}
                   placeholder="Country"
-                  className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white"
+                  className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900"
                 />
               </div>
             </section>
 
             {/* Upload */}
             <section>
-              <h2 className="mb-5 flex items-center gap-2 text-xl font-semibold text-white">
+              <h2 className="mb-5 flex items-center gap-2 text-xl font-semibold text-slate-900">
                 <FiUpload />
                 Upload Images
               </h2>
 
-              <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-700 p-10 text-center hover:border-cyan-500">
+              <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-10 text-center hover:border-blue-400">
                 <FiUpload
                   size={42}
-                  className="mb-4 text-cyan-400"
+                  className="mb-4 text-blue-600"
                 />
 
-                <p className="text-white">
+                <p className="text-slate-900 font-medium">
                   Click to upload images
                 </p>
 
-                <span className="mt-2 text-sm text-slate-400">
+                <span className="mt-2 text-sm text-slate-500">
                   JPG, PNG • Multiple images supported
                 </span>
 
@@ -426,13 +426,13 @@ navigate(`/place/${placeId}`);
               </label>
 
               {formData.images.length > 0 && (
-                <p className="mt-3 text-cyan-400">
+                <p className="mt-3 text-blue-600">
                   {formData.images.length} image(s) selected
                 </p>
               )}
               {isEditMode && formData.existingImages.length > 0 && (
   <div className="mt-8">
-    <h3 className="mb-4 text-lg font-semibold text-white">
+    <h3 className="mb-4 text-lg font-semibold text-slate-900">
       Existing Images
     </h3>
 
@@ -471,7 +471,7 @@ navigate(`/place/${placeId}`);
 
             {/* Location */}
 <section>
-  <h2 className="mb-5 flex items-center gap-2 text-xl font-semibold text-white">
+  <h2 className="mb-5 flex items-center gap-2 text-xl font-semibold text-slate-900">
     <FiMapPin />
     Location
   </h2>
@@ -483,14 +483,14 @@ navigate(`/place/${placeId}`);
       value={formData.googleMapsUrl}
       onChange={handleChange}
       placeholder="Paste Google Maps link..."
-      className="w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none focus:border-cyan-500"
+      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
     />
 
     <button
   type="button"
   onClick={handleVerifyLocation}
   disabled={isVerifying || isSubmitting}
-  className="rounded-xl bg-cyan-500 px-6 py-3 font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-60"
+  className="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
 >
   {isVerifying ? "Verifying..." : "Verify Location"}
 </button>
@@ -502,7 +502,7 @@ navigate(`/place/${placeId}`);
             ✅ Location Verified
           </h3>
 
-          <p className="mt-2 text-slate-300">
+          <p className="mt-2 text-slate-600">
             {formData.address}
           </p>
         </div>
@@ -540,14 +540,14 @@ navigate(`/place/${placeId}`);
 
 {/* Place Details */}
 <section>
-  <h2 className="mb-5 flex items-center gap-2 text-xl font-semibold text-white">
+  <h2 className="mb-5 flex items-center gap-2 text-xl font-semibold text-slate-900">
     <FiInfo />
     Place Details
   </h2>
 
   <div className="grid gap-6 md:grid-cols-3">
     <div>
-      <label className="mb-2 block text-sm text-slate-400">
+      <label className="mb-2 block text-sm text-slate-500">
         Budget
       </label>
 
@@ -557,12 +557,12 @@ navigate(`/place/${placeId}`);
         value={formData.budget}
         onChange={handleChange}
         placeholder="₹500 for two"
-        className="w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none focus:border-cyan-500"
+        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
       />
     </div>
 
     <div>
-      <label className="mb-2 block text-sm text-slate-400">
+      <label className="mb-2 block text-sm text-slate-500">
         Best Time
       </label>
 
@@ -570,7 +570,7 @@ navigate(`/place/${placeId}`);
         name="bestTime"
         value={formData.bestTime}
         onChange={handleChange}
-        className="w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none focus:border-cyan-500"
+        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
       >
         <option value="">Select</option>
         <option>Morning</option>
@@ -582,7 +582,7 @@ navigate(`/place/${placeId}`);
     </div>
 
     <div>
-      <label className="mb-2 block text-sm text-slate-400">
+      <label className="mb-2 block text-sm text-slate-500">
         Photography Score ({formData.photographyScore}/10)
       </label>
 
@@ -593,7 +593,7 @@ navigate(`/place/${placeId}`);
         max="10"
         value={formData.photographyScore}
         onChange={handleChange}
-        className="w-full accent-cyan-500"
+        className="w-full accent-blue-600"
       />
     </div>
   </div>
@@ -601,7 +601,7 @@ navigate(`/place/${placeId}`);
 
 {/* Features */}
 <section>
-  <h2 className="mb-5 flex items-center gap-2 text-xl font-semibold text-white">
+  <h2 className="mb-5 flex items-center gap-2 text-xl font-semibold text-slate-900">
     <FiCheckSquare />
     Features
   </h2>
@@ -617,17 +617,17 @@ navigate(`/place/${placeId}`);
     ].map((feature) => (
       <label
         key={feature.name}
-        className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-700 bg-slate-800 p-4 hover:border-cyan-500"
+        className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 hover:border-blue-400"
       >
         <input
           type="checkbox"
           name={feature.name}
           checked={formData[feature.name]}
           onChange={handleChange}
-          className="h-5 w-5 accent-cyan-500"
+          className="h-5 w-5 accent-blue-600"
         />
 
-        <span className="text-white">{feature.label}</span>
+        <span className="text-slate-900">{feature.label}</span>
       </label>
     ))}
   </div>
@@ -635,7 +635,7 @@ navigate(`/place/${placeId}`);
 
 {/* Must Try */}
 <section>
-  <h2 className="mb-5 flex items-center gap-2 text-xl font-semibold text-white">
+  <h2 className="mb-5 flex items-center gap-2 text-xl font-semibold text-slate-900">
     <FiInfo />
     Must Try
   </h2>
@@ -647,7 +647,7 @@ navigate(`/place/${placeId}`);
         value={mustTryInput}
         onChange={(e) => setMustTryInput(e.target.value)}
         placeholder="e.g. Cold Coffee"
-        className="flex-1 rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none focus:border-cyan-500"
+        className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
         onKeyDown={(e) => {
           if (e.key === "Enter") {
             e.preventDefault();
@@ -659,7 +659,7 @@ navigate(`/place/${placeId}`);
       <button
         type="button"
         onClick={addMustTry}
-        className="rounded-xl bg-cyan-500 px-6 font-semibold text-slate-950 hover:bg-cyan-400"
+        className="rounded-xl bg-blue-600 px-6 font-semibold text-white shadow-sm hover:bg-blue-700"
       >
         Add
       </button>
@@ -672,7 +672,7 @@ navigate(`/place/${placeId}`);
             key={item}
             type="button"
             onClick={() => removeMustTry(item)}
-            className="rounded-full bg-cyan-500/20 px-4 py-2 text-sm text-cyan-300 transition hover:bg-red-500/20 hover:text-red-300"
+            className="rounded-full bg-blue-50 px-4 py-2 text-sm text-blue-700 transition hover:bg-red-50 hover:text-red-600"
           >
             {item} ✕
           </button>
@@ -684,12 +684,12 @@ navigate(`/place/${placeId}`);
 
 {/* Hidden Tips */}
 <section>
-  <h2 className="mb-5 flex items-center gap-2 text-xl font-semibold text-white">
+  <h2 className="mb-5 flex items-center gap-2 text-xl font-semibold text-slate-900">
     <FiInfo />
     Hidden Tips
   </h2>
 
-  <p className="mb-4 text-sm text-slate-400">
+  <p className="mb-4 text-sm text-slate-500">
     Share insider tips that only locals usually know.
   </p>
 
@@ -700,7 +700,7 @@ navigate(`/place/${placeId}`);
         value={hiddenTipInput}
         onChange={(e) => setHiddenTipInput(e.target.value)}
         placeholder="e.g. Visit before sunset for the best view"
-        className="flex-1 rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none focus:border-cyan-500"
+        className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
         onKeyDown={(e) => {
           if (e.key === "Enter") {
             e.preventDefault();
@@ -712,7 +712,7 @@ navigate(`/place/${placeId}`);
       <button
         type="button"
         onClick={addHiddenTip}
-        className="rounded-xl bg-cyan-500 px-6 font-semibold text-slate-950 transition hover:bg-cyan-400"
+        className="rounded-xl bg-blue-600 px-6 font-semibold text-white shadow-sm transition hover:bg-blue-700"
       >
         Add
       </button>
@@ -738,7 +738,7 @@ navigate(`/place/${placeId}`);
             <button
   type="submit"
   disabled={(!locationVerified && !isEditMode) || isSubmitting}
-  className="w-full rounded-2xl bg-cyan-500 py-4 text-lg font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
+  className="w-full rounded-2xl bg-blue-600 py-4 text-lg font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
 >
   {isSubmitting
   ? isEditMode

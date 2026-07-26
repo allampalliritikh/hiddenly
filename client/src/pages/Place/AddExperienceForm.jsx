@@ -116,8 +116,8 @@ const AddExperienceForm = ({ placeId, onSuccess }) => {
   };
 
   return (
-    <section className="mt-16 rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl">
-      <h2 className="mb-8 text-3xl font-bold text-white">
+    <section className="mt-16 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+      <h2 className="mb-8 text-3xl font-bold text-slate-900">
         Share Your Experience
       </h2>
 
@@ -130,7 +130,7 @@ const AddExperienceForm = ({ placeId, onSuccess }) => {
           placeholder="Experience title"
           value={formData.title}
           onChange={handleChange}
-          className="w-full rounded-2xl bg-slate-900/60 p-4 text-white outline-none"
+          className="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 text-slate-900 outline-none focus:border-blue-500"
           required
         />
 
@@ -140,13 +140,13 @@ const AddExperienceForm = ({ placeId, onSuccess }) => {
           placeholder="Tell everyone about your experience..."
           value={formData.story}
           onChange={handleChange}
-          className="w-full rounded-2xl bg-slate-900/60 p-4 text-white outline-none"
+          className="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 text-slate-900 outline-none focus:border-blue-500"
           required
         />
 
         {/* ⭐ Rating */}
         <div>
-          <label className="mb-3 block text-sm font-semibold text-slate-300">
+          <label className="mb-3 block text-sm font-semibold text-slate-700">
             Rating
           </label>
 
@@ -163,7 +163,7 @@ const AddExperienceForm = ({ placeId, onSuccess }) => {
             placeholder="Budget Spent (₹)"
             value={formData.budgetSpent}
             onChange={handleChange}
-            className="rounded-2xl bg-slate-900/60 p-4 text-white outline-none"
+            className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-slate-900 outline-none focus:border-blue-500"
           />
 
           <input
@@ -171,7 +171,7 @@ const AddExperienceForm = ({ placeId, onSuccess }) => {
             name="visitDate"
             value={formData.visitDate}
             onChange={handleChange}
-            className="rounded-2xl bg-slate-900/60 p-4 text-white outline-none"
+            className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-slate-900 outline-none focus:border-blue-500"
           />
         </div>
 
@@ -180,7 +180,7 @@ const AddExperienceForm = ({ placeId, onSuccess }) => {
           placeholder="Must Try (comma separated)"
           value={formData.mustTry}
           onChange={handleChange}
-          className="w-full rounded-2xl bg-slate-900/60 p-4 text-white outline-none"
+          className="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 text-slate-900 outline-none focus:border-blue-500"
         />
 
         <input
@@ -188,7 +188,7 @@ const AddExperienceForm = ({ placeId, onSuccess }) => {
           placeholder="Tips (comma separated)"
           value={formData.tips}
           onChange={handleChange}
-          className="w-full rounded-2xl bg-slate-900/60 p-4 text-white outline-none"
+          className="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 text-slate-900 outline-none focus:border-blue-500"
         />
 
         <input
@@ -196,13 +196,13 @@ const AddExperienceForm = ({ placeId, onSuccess }) => {
           multiple
           accept="image/*"
           onChange={handleImages}
-          className="w-full rounded-2xl bg-slate-900/60 p-4 text-white"
+          className="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 text-slate-900"
         />
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-2xl bg-cyan-500 py-4 font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:opacity-60"
+          className="w-full rounded-2xl bg-blue-600 py-4 font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-60"
         >
           {loading
             ? "Publishing..."

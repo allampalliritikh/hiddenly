@@ -2,6 +2,7 @@ import {
   useEffect,
   useState,
   useCallback,
+  useMemo,
 } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -17,6 +18,10 @@ import {
   FiStar,
   FiGlobe,
   FiHeart,
+  FiX,
+  FiChevronLeft,
+  FiChevronRight,
+  FiImage,
 } from "react-icons/fi";
 import { FaHeart } from "react-icons/fa";
 import toast from "react-hot-toast";
@@ -120,6 +125,43 @@ const Profile = () => {
     Boolean(profile) &&
     currentUserId === profile.user._id;
 
+  const photos = useMemo(() => {
+    if (!profile) return [];
+
+    const fromPlaces = (
+      profile.places || []
+    ).flatMap((place) =>
+      (place.images || []).map((img) => ({
+        url: img.url,
+        placeId: place._id,
+        caption: place.name,
+        createdAt: place.createdAt,
+      }))
+    );
+
+    const fromExperiences = (
+      profile.experiences || []
+    ).flatMap((exp) =>
+      (exp.images || []).map((img) => ({
+        url: img.url,
+        placeId: exp.place?._id,
+        caption: exp.place?.name,
+        createdAt: exp.createdAt,
+      }))
+    );
+
+    return [...fromPlaces, ...fromExperiences]
+      .filter((p) => p.url)
+      .sort(
+        (a, b) =>
+          new Date(b.createdAt) -
+          new Date(a.createdAt)
+      );
+  }, [profile]);
+
+  const [lightboxIndex, setLightboxIndex] =
+    useState(null);
+
   const fetchSavedPlaces = useCallback(
     async () => {
       try {
@@ -187,13 +229,13 @@ const Profile = () => {
   return (
     <section className="mx-auto max-w-7xl px-6 py-12 animate-pulse">
 
-      <div className="h-72 rounded-[32px] bg-slate-800/70" />
+      <div className="h-72 rounded-[32px] bg-slate-100" />
 
       <div className="mt-8 grid grid-cols-2 gap-5 lg:grid-cols-5">
         {[...Array(5)].map((_, i) => (
           <div
             key={i}
-            className="h-36 rounded-3xl bg-slate-800/70"
+            className="h-36 rounded-3xl bg-slate-100"
           />
         ))}
       </div>
@@ -202,7 +244,7 @@ const Profile = () => {
         {[...Array(6)].map((_, i) => (
           <div
             key={i}
-            className="h-[420px] rounded-[28px] bg-slate-800/70"
+            className="h-[420px] rounded-[28px] bg-slate-100"
           />
         ))}
       </div>
@@ -222,16 +264,16 @@ const Profile = () => {
   return (
     <section className="mx-auto max-w-7xl animate-in fade-in duration-500 px-6 py-12">
 
-      <div className="overflow-hidden rounded-[32px] border border-white/10 bg-slate-900/70 shadow-2xl backdrop-blur-2xl">
+      <div className="overflow-hidden rounded-[32px] border border-slate-200 bg-white shadow-xl shadow-slate-200/60">
 
   {/* Cover */}
   <div className="relative h-72 overflow-hidden">
 
-    <div className="absolute inset-0 bg-gradient-to-r from-cyan-600 via-sky-500 to-indigo-600" />
+    <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-sky-500 to-indigo-600" />
 
     <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600')] bg-cover bg-center opacity-20" />
 
-    <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent" />
+    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 
     <button
       className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full bg-black/40 backdrop-blur-xl transition hover:bg-black/60"
@@ -255,36 +297,36 @@ const Profile = () => {
             <img
               src={profile.user.avatar}
               alt={profile.user.fullName}
-              className="h-40 w-40 rounded-full border-[6px] border-slate-900 object-cover shadow-[0_15px_45px_rgba(0,0,0,.45)]"
+              className="h-40 w-40 rounded-full border-[6px] border-white object-cover shadow-[0_15px_45px_rgba(0,0,0,.15)]"
             />
           ) : (
-            <div className="flex h-40 w-40 items-center justify-center rounded-full border-[6px] border-slate-900 bg-cyan-500/20">
+            <div className="flex h-40 w-40 items-center justify-center rounded-full border-[6px] border-white bg-blue-50">
               <FiUser
                 size={72}
-                className="text-cyan-400"
+                className="text-blue-600"
               />
             </div>
           )}
 
-          <div className="absolute bottom-3 right-3 h-6 w-6 rounded-full border-4 border-slate-900 bg-green-400" />
+          <div className="absolute bottom-3 right-3 h-6 w-6 rounded-full border-4 border-white bg-green-400" />
 
         </div>
 
         <div className="mt-6 text-center lg:ml-8 lg:mt-0 lg:text-left">
 
-          <h1 className="text-5xl font-black tracking-tight text-white">
+          <h1 className="text-5xl font-black tracking-tight text-slate-900">
 
             {profile.user.fullName}
 
           </h1>
 
-          <p className="mt-2 text-xl text-cyan-400">
+          <p className="mt-2 text-xl text-blue-600">
 
             @{profile.user.username}
 
           </p>
 
-          <p className="mx-auto mt-5 max-w-3xl text-base leading-7 text-slate-300 lg:mx-0">
+          <p className="mx-auto mt-5 max-w-3xl text-base leading-7 text-slate-600 lg:mx-0">
 
             Discovering underrated cafés, hidden viewpoints,
             authentic street food, and unforgettable local
@@ -292,7 +334,7 @@ const Profile = () => {
 
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-5 text-sm text-slate-400 lg:justify-start">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-5 text-sm text-slate-500 lg:justify-start">
 
             <span className="flex items-center gap-2">
 
@@ -335,7 +377,7 @@ const Profile = () => {
 
           <button
   onClick={() => navigate("/profile/edit")}
-  className="flex items-center gap-2 rounded-2xl bg-cyan-500 px-7 py-3 font-semibold text-slate-950 transition hover:bg-cyan-400 hover:scale-105"
+  className="flex items-center gap-2 rounded-2xl bg-blue-600 px-7 py-3 font-semibold text-white shadow-sm transition hover:bg-blue-700 hover:scale-105"
 >
             <FiEdit />
 
@@ -350,8 +392,8 @@ const Profile = () => {
             disabled={followingLoading}
             className={`rounded-2xl px-8 py-3 font-semibold transition ${
               isFollowing
-                ? "border border-cyan-500 text-cyan-400 hover:bg-cyan-500/10"
-                : "bg-cyan-500 text-slate-950 hover:bg-cyan-400"
+                ? "border border-blue-500 text-blue-600 hover:bg-blue-50"
+                : "bg-blue-600 text-white shadow-sm hover:bg-blue-700"
             }`}
           >
             {followingLoading
@@ -364,7 +406,7 @@ const Profile = () => {
         )}
 
         <button
-          className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-6 py-3 text-white transition hover:border-cyan-400"
+          className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 py-3 text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-600"
         >
           <FiShare2 />
 
@@ -386,24 +428,24 @@ const Profile = () => {
 
   {/* Places */}
 
-  <div className="group rounded-3xl border border-white/10 bg-slate-900/60 p-6 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-400">
+  <div className="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md">
 
-    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-500/10">
+    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50">
 
       <FiMapPin
         size={26}
-        className="text-cyan-400"
+        className="text-blue-600"
       />
 
     </div>
 
-    <h2 className="text-4xl font-black text-white">
+    <h2 className="text-4xl font-black text-slate-900">
 
       {profile.totalPlaces}
 
     </h2>
 
-    <p className="mt-2 text-sm text-slate-400">
+    <p className="mt-2 text-sm text-slate-500">
 
       Places Shared
 
@@ -413,7 +455,7 @@ const Profile = () => {
 
   {/* Experiences */}
 
-  <div className="group rounded-3xl border border-white/10 bg-slate-900/60 p-6 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-400">
+  <div className="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md">
 
     <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-yellow-500/10">
 
@@ -424,13 +466,13 @@ const Profile = () => {
 
     </div>
 
-    <h2 className="text-4xl font-black text-white">
+    <h2 className="text-4xl font-black text-slate-900">
 
       {profile.totalExperiences}
 
     </h2>
 
-    <p className="mt-2 text-sm text-slate-400">
+    <p className="mt-2 text-sm text-slate-500">
 
       Experiences
 
@@ -442,7 +484,7 @@ const Profile = () => {
 
   <button
     onClick={() => setFollowModal("followers")}
-    className="group rounded-3xl border border-white/10 bg-slate-900/60 p-6 text-left backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-400"
+    className="group rounded-3xl border border-slate-200 bg-white p-6 text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md"
   >
 
     <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-pink-500/10">
@@ -454,13 +496,13 @@ const Profile = () => {
 
     </div>
 
-    <h2 className="text-4xl font-black text-white">
+    <h2 className="text-4xl font-black text-slate-900">
 
       {followersCount}
 
     </h2>
 
-    <p className="mt-2 text-sm text-slate-400">
+    <p className="mt-2 text-sm text-slate-500">
 
       Followers
 
@@ -472,7 +514,7 @@ const Profile = () => {
 
   <button
     onClick={() => setFollowModal("following")}
-    className="group rounded-3xl border border-white/10 bg-slate-900/60 p-6 text-left backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-400"
+    className="group rounded-3xl border border-slate-200 bg-white p-6 text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md"
   >
 
     <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-500/10">
@@ -484,13 +526,13 @@ const Profile = () => {
 
     </div>
 
-    <h2 className="text-4xl font-black text-white">
+    <h2 className="text-4xl font-black text-slate-900">
 
       {profile.followingCount}
 
     </h2>
 
-    <p className="mt-2 text-sm text-slate-400">
+    <p className="mt-2 text-sm text-slate-500">
 
       Following
 
@@ -500,7 +542,7 @@ const Profile = () => {
 
   {/* Member Since */}
 
-  <div className="group rounded-3xl border border-white/10 bg-slate-900/60 p-6 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-400">
+  <div className="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md">
 
     <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/10">
 
@@ -511,13 +553,13 @@ const Profile = () => {
 
     </div>
 
-    <h2 className="text-3xl font-black text-white">
+    <h2 className="text-3xl font-black text-slate-900">
 
       {new Date(profile.user.createdAt).getFullYear()}
 
     </h2>
 
-    <p className="mt-2 text-sm text-slate-400">
+    <p className="mt-2 text-sm text-slate-500">
 
       Member Since
 
@@ -529,7 +571,7 @@ const Profile = () => {
 
 {/* ========================= TABS ========================= */}
 
-<div className="sticky top-20 z-20 mt-12 rounded-3xl border border-white/10 bg-slate-900/70 p-2 shadow-xl backdrop-blur-2xl">
+<div className="sticky top-20 z-20 mt-12 rounded-3xl border border-slate-200 bg-white p-2 shadow-lg">
 
   <div className="grid grid-cols-4 gap-2">
 
@@ -537,8 +579,8 @@ const Profile = () => {
       onClick={() => setActiveTab("places")}
       className={`rounded-2xl px-5 py-4 text-sm font-semibold transition-all duration-300 ${
         activeTab === "places"
-          ? "bg-cyan-500 text-slate-950 shadow-lg"
-          : "text-slate-300 hover:bg-white/5"
+          ? "bg-blue-600 text-white shadow-md shadow-blue-200"
+          : "text-slate-500 hover:bg-slate-100"
       }`}
     >
       🗺 Places
@@ -548,8 +590,8 @@ const Profile = () => {
       onClick={() => setActiveTab("experiences")}
       className={`rounded-2xl px-5 py-4 text-sm font-semibold transition-all duration-300 ${
         activeTab === "experiences"
-          ? "bg-cyan-500 text-slate-950 shadow-lg"
-          : "text-slate-300 hover:bg-white/5"
+          ? "bg-blue-600 text-white shadow-md shadow-blue-200"
+          : "text-slate-500 hover:bg-slate-100"
       }`}
     >
       ⭐ Experiences
@@ -559,8 +601,8 @@ const Profile = () => {
       onClick={() => setActiveTab("saved")}
       className={`rounded-2xl px-5 py-4 text-sm font-semibold transition-all duration-300 ${
         activeTab === "saved"
-          ? "bg-cyan-500 text-slate-950 shadow-lg"
-          : "text-slate-300 hover:bg-white/5"
+          ? "bg-blue-600 text-white shadow-md shadow-blue-200"
+          : "text-slate-500 hover:bg-slate-100"
       }`}
     >
       ❤️ Saved
@@ -570,8 +612,8 @@ const Profile = () => {
       onClick={() => setActiveTab("photos")}
       className={`rounded-2xl px-5 py-4 text-sm font-semibold transition-all duration-300 ${
         activeTab === "photos"
-          ? "bg-cyan-500 text-slate-950 shadow-lg"
-          : "text-slate-300 hover:bg-white/5"
+          ? "bg-blue-600 text-white shadow-md shadow-blue-200"
+          : "text-slate-500 hover:bg-slate-100"
       }`}
     >
       📷 Photos
@@ -586,29 +628,29 @@ const Profile = () => {
 {/* Places */}
 
 <div className="mt-14">
-        <h2 className="mb-6 text-3xl font-bold text-white">
+        <h2 className="mb-6 text-3xl font-bold text-slate-900">
           Places Shared
         </h2>
 
         {profile.places.length === 0 ? (
-          <div className="rounded-[32px] border border-dashed border-cyan-500/20 bg-slate-900/50 p-20 text-center">
+          <div className="rounded-[32px] border border-dashed border-blue-200 bg-white p-20 text-center shadow-sm">
 
-  <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-cyan-500/10">
+  <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-blue-50">
 
     <FiMapPin
       size={34}
-      className="text-cyan-400"
+      className="text-blue-600"
     />
 
   </div>
 
-  <h2 className="mt-8 text-3xl font-bold text-white">
+  <h2 className="mt-8 text-3xl font-bold text-slate-900">
 
     No Places Yet
 
   </h2>
 
-  <p className="mt-3 text-slate-400">
+  <p className="mt-3 text-slate-500">
 
     Start sharing hidden gems with the community.
 
@@ -621,7 +663,7 @@ const Profile = () => {
               <div
   key={place._id}
   onClick={() => navigate(`/place/${place._id}`)}
-  className="group cursor-pointer overflow-hidden rounded-[28px] border border-white/10 bg-slate-900/60 shadow-xl backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-cyan-400 hover:shadow-cyan-500/20"
+  className="group cursor-pointer overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-md transition-all duration-500 hover:-translate-y-2 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-100"
 >
   {/* Image */}
 
@@ -642,7 +684,7 @@ const Profile = () => {
 
     {/* Category */}
 
-    <span className="absolute left-4 top-4 rounded-full bg-cyan-500/90 px-4 py-1 text-xs font-bold uppercase tracking-wider text-slate-950 shadow-lg">
+    <span className="absolute left-4 top-4 rounded-full bg-blue-600/90 px-4 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-lg">
 
       {place.category}
 
@@ -666,7 +708,7 @@ const Profile = () => {
 
       </h3>
 
-      <div className="mt-2 flex items-center gap-2 text-sm text-slate-300">
+      <div className="mt-2 flex items-center gap-2 text-sm text-slate-200">
 
         <FiMapPin />
 
@@ -686,7 +728,7 @@ const Profile = () => {
 
   <div className="p-6">
 
-    <p className="line-clamp-3 text-sm leading-7 text-slate-300">
+    <p className="line-clamp-3 text-sm leading-7 text-slate-600">
 
       {place.description}
 
@@ -708,7 +750,7 @@ const Profile = () => {
 
           <FiStar className="fill-yellow-400 text-yellow-400" />
 
-          <span className="font-bold text-white">
+          <span className="font-bold text-slate-900">
 
             {place.averageRating
               ? place.averageRating.toFixed(1)
@@ -721,7 +763,7 @@ const Profile = () => {
       </div>
 
       <button
-        className="rounded-xl bg-cyan-500 px-5 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
+        className="rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
       >
         Explore →
       </button>
@@ -744,29 +786,29 @@ const Profile = () => {
 {/* Experiences */}
 
       <div className="mt-16">
-        <h2 className="mb-6 text-3xl font-bold text-white">
+        <h2 className="mb-6 text-3xl font-bold text-slate-900">
           Experiences Shared
         </h2>
 
         {profile.experiences.length === 0 ? (
-          <div className="rounded-[32px] border border-dashed border-cyan-500/20 bg-slate-900/50 p-20 text-center">
+          <div className="rounded-[32px] border border-dashed border-blue-200 bg-white p-20 text-center shadow-sm">
 
-  <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-cyan-500/10">
+  <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-blue-50">
 
     <FiMessageSquare
       size={34}
-      className="text-cyan-400"
+      className="text-blue-600"
     />
 
   </div>
 
-  <h2 className="mt-8 text-3xl font-bold text-white">
+  <h2 className="mt-8 text-3xl font-bold text-slate-900">
 
     No Experiences Yet
 
   </h2>
 
-  <p className="mt-3 text-slate-400">
+  <p className="mt-3 text-slate-500">
 
     Reviews and stories will appear here.
 
@@ -779,7 +821,7 @@ const Profile = () => {
               (experience) => (
                 <div
   key={experience._id}
-  className="group overflow-hidden rounded-[28px] border border-white/10 bg-slate-900/60 shadow-xl backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-cyan-400 hover:shadow-cyan-500/20"
+  className="group overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-md transition-all duration-500 hover:-translate-y-2 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-100"
 >
 
   {/* Images */}
@@ -817,7 +859,7 @@ const Profile = () => {
 
         </div>
 
-        <div className="rounded-full bg-cyan-500/15 px-4 py-2 text-cyan-400">
+        <div className="rounded-full bg-blue-50 px-4 py-2 text-blue-600">
 
           Review
 
@@ -829,7 +871,7 @@ const Profile = () => {
         onClick={() =>
           navigate(`/place/${experience.place._id}`)
         }
-        className="rounded-xl bg-cyan-500 px-5 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
+        className="rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
       >
         Visit Place
       </button>
@@ -838,7 +880,7 @@ const Profile = () => {
 
     {/* Title */}
 
-    <h2 className="text-3xl font-bold text-white">
+    <h2 className="text-3xl font-bold text-slate-900">
 
       {experience.title}
 
@@ -846,7 +888,7 @@ const Profile = () => {
 
     {/* Place */}
 
-    <p className="mt-2 flex items-center gap-2 text-cyan-400">
+    <p className="mt-2 flex items-center gap-2 text-blue-600">
 
       <FiMapPin />
 
@@ -856,7 +898,7 @@ const Profile = () => {
 
     {/* Story */}
 
-    <p className="mt-6 line-clamp-4 leading-8 text-slate-300">
+    <p className="mt-6 line-clamp-4 leading-8 text-slate-600">
 
       {experience.story}
 
@@ -864,7 +906,7 @@ const Profile = () => {
 
     {/* Footer */}
 
-    <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
+    <div className="mt-8 flex items-center justify-between border-t border-slate-100 pt-5">
 
       <div>
 
@@ -874,7 +916,7 @@ const Profile = () => {
 
         </p>
 
-        <p className="mt-1 font-semibold text-white">
+        <p className="mt-1 font-semibold text-slate-900">
 
           {experience.budgetSpent || "Not Mentioned"}
 
@@ -890,7 +932,7 @@ const Profile = () => {
 
         </p>
 
-        <p className="mt-1 font-semibold text-white">
+        <p className="mt-1 font-semibold text-slate-900">
 
           {experience.visitDate
             ? new Date(
@@ -918,21 +960,21 @@ const Profile = () => {
 
 {activeTab === "saved" && (
   <div className="mt-14">
-    <h2 className="mb-6 text-3xl font-bold text-white">
+    <h2 className="mb-6 text-3xl font-bold text-slate-900">
       Saved Places
     </h2>
 
     {!isOwnProfile ? (
-      <div className="rounded-[32px] border border-dashed border-cyan-500/20 bg-slate-900/50 p-20 text-center">
-        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-cyan-500/10">
-          <FiHeart size={34} className="text-cyan-400" />
+      <div className="rounded-[32px] border border-dashed border-blue-200 bg-white p-20 text-center shadow-sm">
+        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-blue-50">
+          <FiHeart size={34} className="text-blue-600" />
         </div>
 
-        <h2 className="mt-8 text-3xl font-bold text-white">
+        <h2 className="mt-8 text-3xl font-bold text-slate-900">
           Saved Places Are Private
         </h2>
 
-        <p className="mt-3 text-slate-400">
+        <p className="mt-3 text-slate-500">
           Only {profile.user.fullName} can see the
           places they've saved.
         </p>
@@ -942,21 +984,21 @@ const Profile = () => {
         {[...Array(3)].map((_, i) => (
           <div
             key={i}
-            className="h-[420px] animate-pulse rounded-[28px] bg-slate-800/70"
+            className="h-[420px] animate-pulse rounded-[28px] bg-slate-100"
           />
         ))}
       </div>
     ) : savedPlaces.length === 0 ? (
-      <div className="rounded-[32px] border border-dashed border-cyan-500/20 bg-slate-900/50 p-20 text-center">
-        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-cyan-500/10">
-          <FiHeart size={34} className="text-cyan-400" />
+      <div className="rounded-[32px] border border-dashed border-blue-200 bg-white p-20 text-center shadow-sm">
+        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-blue-50">
+          <FiHeart size={34} className="text-blue-600" />
         </div>
 
-        <h2 className="mt-8 text-3xl font-bold text-white">
+        <h2 className="mt-8 text-3xl font-bold text-slate-900">
           Nothing Saved Yet
         </h2>
 
-        <p className="mt-3 text-slate-400">
+        <p className="mt-3 text-slate-500">
           Places you save will show up here for quick
           access later.
         </p>
@@ -969,7 +1011,7 @@ const Profile = () => {
             onClick={() =>
               navigate(`/place/${place._id}`)
             }
-            className="group cursor-pointer overflow-hidden rounded-[28px] border border-white/10 bg-slate-900/60 shadow-xl backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-cyan-400 hover:shadow-cyan-500/20"
+            className="group cursor-pointer overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-md transition-all duration-500 hover:-translate-y-2 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-100"
           >
             {/* Image */}
 
@@ -985,7 +1027,7 @@ const Profile = () => {
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
 
-              <span className="absolute left-4 top-4 rounded-full bg-cyan-500/90 px-4 py-1 text-xs font-bold uppercase tracking-wider text-slate-950 shadow-lg">
+              <span className="absolute left-4 top-4 rounded-full bg-blue-600/90 px-4 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-lg">
                 {place.category}
               </span>
 
@@ -1026,7 +1068,7 @@ const Profile = () => {
                   {place.name}
                 </h3>
 
-                <div className="mt-2 flex items-center gap-2 text-sm text-slate-300">
+                <div className="mt-2 flex items-center gap-2 text-sm text-slate-200">
                   <FiMapPin />
 
                   <span>
@@ -1039,7 +1081,7 @@ const Profile = () => {
             {/* Content */}
 
             <div className="p-6">
-              <p className="line-clamp-3 text-sm leading-7 text-slate-300">
+              <p className="line-clamp-3 text-sm leading-7 text-slate-600">
                 {place.description}
               </p>
 
@@ -1052,7 +1094,7 @@ const Profile = () => {
                   <div className="mt-1 flex items-center gap-2">
                     <FiStar className="fill-yellow-400 text-yellow-400" />
 
-                    <span className="font-bold text-white">
+                    <span className="font-bold text-slate-900">
                       {place.averageRating
                         ? place.averageRating.toFixed(1)
                         : "New"}
@@ -1060,7 +1102,7 @@ const Profile = () => {
                   </div>
                 </div>
 
-                <button className="rounded-xl bg-cyan-500 px-5 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400">
+                <button className="rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">
                   Explore →
                 </button>
               </div>
@@ -1073,14 +1115,123 @@ const Profile = () => {
 )}
 
 {activeTab === "photos" && (
-  <div className="mt-14 rounded-3xl border border-dashed border-white/10 bg-slate-900/50 p-20 text-center">
-    <h2 className="text-3xl font-bold text-white">
+  <div className="mt-14">
+    <h2 className="mb-6 text-3xl font-bold text-slate-900">
       Photos
     </h2>
 
-    <p className="mt-3 text-slate-400">
-      Coming Soon...
-    </p>
+    {photos.length === 0 ? (
+      <div className="rounded-[32px] border border-dashed border-blue-200 bg-white p-20 text-center shadow-sm">
+        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-blue-50">
+          <FiImage
+            size={34}
+            className="text-blue-600"
+          />
+        </div>
+
+        <h2 className="mt-8 text-3xl font-bold text-slate-900">
+          No Photos Yet
+        </h2>
+
+        <p className="mt-3 text-slate-500">
+          Photos from places and experiences
+          {isOwnProfile
+            ? " you post"
+            : ` ${profile.user.fullName} posts`}{" "}
+          will show up here.
+        </p>
+      </div>
+    ) : (
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+        {photos.map((photo, i) => (
+          <button
+            key={`${photo.url}-${i}`}
+            onClick={() => setLightboxIndex(i)}
+            className="group relative aspect-square overflow-hidden rounded-2xl border border-slate-200 bg-slate-50"
+          >
+            <img
+              src={photo.url}
+              alt={photo.caption || "Photo"}
+              className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+              loading="lazy"
+            />
+
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
+          </button>
+        ))}
+      </div>
+    )}
+  </div>
+)}
+
+{lightboxIndex !== null && photos[lightboxIndex] && (
+  <div
+    className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-6 backdrop-blur-sm"
+    onClick={() => setLightboxIndex(null)}
+  >
+    <button
+      onClick={() => setLightboxIndex(null)}
+      className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+    >
+      <FiX size={20} />
+    </button>
+
+    {lightboxIndex > 0 && (
+      <button
+        onClick={(e) => {
+          e.stopPropagation();
+          setLightboxIndex((i) => i - 1);
+        }}
+        className="absolute left-6 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+      >
+        <FiChevronLeft size={22} />
+      </button>
+    )}
+
+    {lightboxIndex < photos.length - 1 && (
+      <button
+        onClick={(e) => {
+          e.stopPropagation();
+          setLightboxIndex((i) => i + 1);
+        }}
+        className="absolute right-6 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+      >
+        <FiChevronRight size={22} />
+      </button>
+    )}
+
+    <div
+      className="flex max-h-[85vh] max-w-4xl flex-col items-center gap-4"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <img
+        src={photos[lightboxIndex].url}
+        alt={photos[lightboxIndex].caption || "Photo"}
+        className="max-h-[75vh] rounded-2xl object-contain shadow-2xl"
+      />
+
+      {photos[lightboxIndex].caption && (
+        <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-slate-900/80 px-6 py-3">
+          <p className="font-semibold text-white">
+            {photos[lightboxIndex].caption}
+          </p>
+
+          {photos[lightboxIndex].placeId && (
+            <button
+              onClick={() => {
+                setLightboxIndex(null);
+                navigate(
+                  `/place/${photos[lightboxIndex].placeId}`
+                );
+              }}
+              className="rounded-lg bg-blue-600 px-4 py-1.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+            >
+              View Place
+            </button>
+          )}
+        </div>
+      )}
+    </div>
   </div>
 )}
 

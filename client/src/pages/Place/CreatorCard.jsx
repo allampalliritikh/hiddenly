@@ -5,8 +5,8 @@ const CreatorCard = ({ creator }) => {
   const navigate = useNavigate();
 
   return (
-    <section className="mt-12 rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl">
-      <h2 className="mb-6 text-3xl font-bold text-white">
+    <section className="mt-12 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+      <h2 className="mb-6 text-3xl font-bold text-slate-900">
         Shared By
       </h2>
 
@@ -14,7 +14,7 @@ const CreatorCard = ({ creator }) => {
         onClick={() =>
           navigate(`/profile/${creator.username}`)
         }
-        className="flex w-full items-center gap-5 rounded-2xl bg-slate-900/50 p-5 text-left transition hover:bg-slate-800"
+        className="flex w-full items-center gap-5 rounded-2xl bg-slate-50 p-5 text-left transition hover:bg-slate-100"
       >
         {creator.avatar ? (
           <img
@@ -23,24 +23,24 @@ const CreatorCard = ({ creator }) => {
             className="h-20 w-20 rounded-full object-cover"
           />
         ) : (
-          <div className="flex h-20 w-20 items-center justify-center rounded-full bg-cyan-500/20">
+          <div className="flex h-20 w-20 items-center justify-center rounded-full bg-blue-50">
             <FiUser
               size={36}
-              className="text-cyan-400"
+              className="text-blue-600"
             />
           </div>
         )}
 
         <div>
-          <h3 className="text-2xl font-semibold text-white">
+          <h3 className="text-2xl font-semibold text-slate-900">
             {creator.fullName}
           </h3>
 
-          <p className="text-slate-400">
+          <p className="text-slate-500">
             @{creator.username}
           </p>
 
-          <p className="mt-2 text-sm text-cyan-400">
+          <p className="mt-2 text-sm text-blue-600">
             View Profile →
           </p>
         </div>

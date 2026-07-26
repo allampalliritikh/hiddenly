@@ -104,7 +104,6 @@ const EditExperienceModal = ({
           data
         );
 
-        console.log("UPDATE RESPONSE:", response);
 
       toast.success("Experience updated successfully!");
 
@@ -123,16 +122,16 @@ const EditExperienceModal = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-6 backdrop-blur-sm">
-      <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-white/10 bg-slate-950 p-8">
+      <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-slate-200 bg-white p-8 shadow-2xl">
 
         <div className="mb-8 flex items-center justify-between">
-          <h2 className="text-3xl font-bold text-white">
+          <h2 className="text-3xl font-bold text-slate-900">
             Edit Experience
           </h2>
 
           <button
             onClick={onClose}
-            className="text-3xl text-slate-400 hover:text-white"
+            className="text-3xl text-slate-400 hover:text-slate-900"
           >
             ×
           </button>
@@ -147,7 +146,7 @@ const EditExperienceModal = ({
             placeholder="Experience title"
             value={formData.title}
             onChange={handleChange}
-            className="w-full rounded-2xl bg-slate-900/60 p-4 text-white outline-none"
+            className="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 text-slate-900 outline-none focus:border-blue-500"
             required
           />
 
@@ -157,12 +156,12 @@ const EditExperienceModal = ({
             placeholder="Tell everyone about your experience..."
             value={formData.story}
             onChange={handleChange}
-            className="w-full rounded-2xl bg-slate-900/60 p-4 text-white outline-none"
+            className="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 text-slate-900 outline-none focus:border-blue-500"
             required
           />
 
           <div>
-            <label className="mb-3 block text-sm font-semibold text-slate-300">
+            <label className="mb-3 block text-sm font-semibold text-slate-700">
               Rating
             </label>
 
@@ -179,7 +178,7 @@ const EditExperienceModal = ({
               placeholder="Budget Spent (₹)"
               value={formData.budgetSpent}
               onChange={handleChange}
-              className="rounded-2xl bg-slate-900/60 p-4 text-white outline-none"
+              className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-slate-900 outline-none focus:border-blue-500"
             />
 
             <input
@@ -187,7 +186,7 @@ const EditExperienceModal = ({
               name="visitDate"
               value={formData.visitDate}
               onChange={handleChange}
-              className="rounded-2xl bg-slate-900/60 p-4 text-white outline-none"
+              className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-slate-900 outline-none focus:border-blue-500"
             />
           </div>
 
@@ -196,7 +195,7 @@ const EditExperienceModal = ({
             placeholder="Must Try (comma separated)"
             value={formData.mustTry}
             onChange={handleChange}
-            className="w-full rounded-2xl bg-slate-900/60 p-4 text-white outline-none"
+            className="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 text-slate-900 outline-none focus:border-blue-500"
           />
 
           <input
@@ -204,7 +203,7 @@ const EditExperienceModal = ({
             placeholder="Tips (comma separated)"
             value={formData.tips}
             onChange={handleChange}
-            className="w-full rounded-2xl bg-slate-900/60 p-4 text-white outline-none"
+            className="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 text-slate-900 outline-none focus:border-blue-500"
           />
 
           <input
@@ -212,14 +211,14 @@ const EditExperienceModal = ({
             multiple
             accept="image/*"
             onChange={handleImages}
-            className="w-full rounded-2xl bg-slate-900/60 p-4 text-white"
+            className="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 text-slate-900"
           />
 
           <div className="flex justify-end gap-4 pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-2xl border border-white/10 px-6 py-3 text-white transition hover:bg-white/10"
+              className="rounded-2xl border border-slate-200 px-6 py-3 text-slate-700 transition hover:bg-slate-100"
             >
               Cancel
             </button>
@@ -227,7 +226,7 @@ const EditExperienceModal = ({
             <button
               type="submit"
               disabled={loading}
-              className="rounded-2xl bg-cyan-500 px-8 py-3 font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:opacity-60"
+              className="rounded-2xl bg-blue-600 px-8 py-3 font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-60"
             >
               {loading ? "Saving..." : "Save Changes"}
             </button>

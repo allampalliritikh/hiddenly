@@ -4,14 +4,14 @@ const PageHeader = ({
   children,
 }) => {
   return (
-    <section className="border-b border-white/10 bg-slate-950/60 backdrop-blur-xl">
+    <section className="border-b border-slate-200 bg-white">
       <div className="mx-auto max-w-7xl px-6 py-14">
-        <h1 className="text-4xl font-bold text-white md:text-5xl">
+        <h1 className="text-4xl font-bold text-slate-900 md:text-5xl">
           {title}
         </h1>
 
         {subtitle && (
-          <p className="mt-4 max-w-2xl text-slate-400">
+          <p className="mt-4 max-w-2xl text-slate-500">
             {subtitle}
           </p>
         )}

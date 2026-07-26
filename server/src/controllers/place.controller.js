@@ -80,6 +80,28 @@ const getAllPlaces = async (req, res) => {
   }
 };
 
+// Explore Places (advanced filters + sort + pagination)
+const explorePlaces = async (req, res) => {
+  try {
+    const result =
+      await placeService.explorePlaces(req.query);
+
+    return res.status(200).json({
+      success: true,
+      data: result.places,
+      total: result.total,
+      page: result.page,
+      totalPages: result.totalPages,
+      hasMore: result.hasMore,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
 // Search Places
 const searchPlaces = async (req, res) => {
   try {
@@ -91,6 +113,48 @@ const searchPlaces = async (req, res) => {
     });
   } catch (error) {
     return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// Get Similar Places
+const getSimilarPlaces = async (req, res) => {
+  try {
+    const places = await placeService.getSimilarPlaces(
+      req.params.id
+    );
+
+    return res.status(200).json({
+      success: true,
+      data: places,
+    });
+  } catch (error) {
+    return res.status(404).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// Get Nearby Places
+const getNearbyPlaces = async (req, res) => {
+  try {
+    const { lat, lng, radius } = req.query;
+
+    const places = await placeService.getNearbyPlaces(
+      lat,
+      lng,
+      radius
+    );
+
+    return res.status(200).json({
+      success: true,
+      data: places,
+    });
+  } catch (error) {
+    return res.status(400).json({
       success: false,
       message: error.message,
     });
@@ -265,8 +329,11 @@ module.exports = {
   verifyLocation,
   createPlace,
   getAllPlaces,
+  explorePlaces,
   searchPlaces,
   getPlaceById,
+  getSimilarPlaces,
+  getNearbyPlaces,
   updatePlace,
   deletePlace,
   toggleSavePlace,

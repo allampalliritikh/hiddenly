@@ -15,6 +15,8 @@ import CreatorCard from "./CreatorCard";
 import ExperienceList from "./ExperienceList";
 import AddExperienceForm from "./AddExperienceForm";
 import MapCard from "./MapCard";
+import SimilarPlaces from "./SimilarPlaces";
+import StickyPlaceBar from "./StickyPlaceBar";
 
 const Place = () => {
   const { id } = useParams();
@@ -47,7 +49,7 @@ const Place = () => {
   if (loading) {
     return (
       <div className="mx-auto flex min-h-[70vh] max-w-7xl items-center justify-center px-6">
-        <h2 className="text-2xl font-semibold text-white">
+        <h2 className="text-2xl font-semibold text-slate-900">
           Loading place...
         </h2>
       </div>
@@ -57,7 +59,7 @@ const Place = () => {
   if (error) {
     return (
       <div className="mx-auto flex min-h-[70vh] max-w-7xl items-center justify-center px-6">
-        <h2 className="text-2xl font-semibold text-red-400">
+        <h2 className="text-2xl font-semibold text-red-600">
           {error}
         </h2>
       </div>
@@ -67,16 +69,19 @@ const Place = () => {
   if (!place) {
     return (
       <div className="mx-auto flex min-h-[70vh] max-w-7xl items-center justify-center px-6">
-        <h2 className="text-2xl font-semibold text-white">
+        <h2 className="text-2xl font-semibold text-slate-900">
           Place not found.
         </h2>
       </div>
     );
   }
-console.log(place);
-
   return (
     <section className="mx-auto max-w-7xl px-6 py-12">
+      <StickyPlaceBar
+        place={place}
+        onPlaceUpdate={setPlace}
+      />
+
       <PlaceHeader place={place} />
 
       <ImageGallery
@@ -94,6 +99,8 @@ console.log(place);
       <QuickInfoCard place={place} />
 
       <MapCard place={place} />
+
+      <SimilarPlaces placeId={place._id} />
 
       <FeaturesCard place={place} />
 

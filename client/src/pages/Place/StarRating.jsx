@@ -36,7 +36,7 @@ const StarRating = ({
         );
       })}
 
-      <span className="ml-2 text-sm font-medium text-slate-300">
+      <span className="ml-2 text-sm font-medium text-slate-600">
         {rating}/5
       </span>
     </div>

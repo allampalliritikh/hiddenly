@@ -30,7 +30,7 @@ const PasswordStrength = ({ password }) => {
 
   return (
     <div className="mt-3">
-      <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+      <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
         <div
           className={`h-full transition-all duration-300 ${colors[strength]}`}
           style={{
@@ -39,9 +39,9 @@ const PasswordStrength = ({ password }) => {
         />
       </div>
 
-      <p className="mt-2 text-sm text-slate-400">
+      <p className="mt-2 text-sm text-slate-500">
         Password Strength:
-        <span className="ml-2 font-semibold text-white">
+        <span className="ml-2 font-semibold text-slate-900">
           {labels[strength]}
         </span>
       </p>

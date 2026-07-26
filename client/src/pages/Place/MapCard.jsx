@@ -21,21 +21,21 @@ const MapCard = ({ place }) => {
   const longitude = Number(place.location.longitude);
 
   return (
-    <section className="mt-10 rounded-3xl border border-white/10 bg-slate-900/60 p-8 backdrop-blur-xl">
+    <section className="mt-10 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
       <div className="mb-6 flex items-center gap-3">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/10">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50">
           <FiMapPin
             size={24}
-            className="text-cyan-400"
+            className="text-blue-600"
           />
         </div>
 
         <div>
-          <h2 className="text-2xl font-bold text-white">
+          <h2 className="text-2xl font-bold text-slate-900">
             Location
           </h2>
 
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-slate-500">
             Find this hidden place easily.
           </p>
         </div>
@@ -60,16 +60,16 @@ const MapCard = ({ place }) => {
         </MapContainer>
       </div>
 
-      <div className="mb-6 rounded-2xl bg-slate-800/50 p-5">
-        <h3 className="mb-2 font-semibold text-white">
+      <div className="mb-6 rounded-2xl bg-slate-50 p-5">
+        <h3 className="mb-2 font-semibold text-slate-900">
           Address
         </h3>
 
-        <p className="text-slate-300">
+        <p className="text-slate-600">
           {place.address}
         </p>
 
-        <p className="text-slate-400">
+        <p className="text-slate-500">
           {place.city}, {place.state}, {place.country}
         </p>
       </div>
@@ -81,7 +81,7 @@ const MapCard = ({ place }) => {
             href={place.googleMapsUrl}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-2 rounded-2xl bg-cyan-500 px-5 py-3 font-semibold text-slate-950 transition hover:bg-cyan-400"
+            className="flex items-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-blue-700"
           >
             <FiExternalLink />
             Open in Google Maps
@@ -92,7 +92,7 @@ const MapCard = ({ place }) => {
           href={`https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`}
           target="_blank"
           rel="noreferrer"
-          className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-white transition hover:bg-white hover:text-slate-950"
+          className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3 text-slate-700 transition hover:bg-slate-900 hover:text-white"
         >
           <FiNavigation />
           Get Directions

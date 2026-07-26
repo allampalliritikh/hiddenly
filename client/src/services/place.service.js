@@ -9,8 +9,33 @@ export const placeService = {
     return response.data;
   },
 
+  explorePlaces: async (params = {}) => {
+    const response = await api.get(
+      "/places/explore",
+      { params }
+    );
+
+    return response.data;
+  },
+
   getPlaceById: async (id) => {
     const response = await api.get(`/places/${id}`);
+    return response.data;
+  },
+
+  getSimilarPlaces: async (id) => {
+    const response = await api.get(
+      `/places/${id}/similar`
+    );
+
+    return response.data;
+  },
+
+  getNearbyPlaces: async (lat, lng, radius = 10) => {
+    const response = await api.get("/places/nearby", {
+      params: { lat, lng, radius },
+    });
+
     return response.data;
   },
 

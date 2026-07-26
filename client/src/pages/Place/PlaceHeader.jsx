@@ -14,9 +14,9 @@ const StatCard = ({
   title,
   value,
   subtitle,
-  color = "text-cyan-400",
+  color = "text-blue-600",
 }) => (
-  <div className="min-h-[120px] rounded-2xl border border-white/10 bg-slate-800/60 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/30 hover:bg-slate-800">
+  <div className="min-h-[120px] rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:bg-white hover:shadow-md">
     <div className={`mb-3 flex items-center gap-2 ${color}`}>
       {icon}
       <span className="text-sm font-medium">
@@ -24,12 +24,12 @@ const StatCard = ({
       </span>
     </div>
 
-    <p className="truncate text-2xl font-bold text-white">
+    <p className="truncate text-2xl font-bold text-slate-900">
       {value}
     </p>
 
     {subtitle && (
-      <p className="mt-1 truncate text-xs text-slate-400">
+      <p className="mt-1 truncate text-xs text-slate-500">
         {subtitle}
       </p>
     )}
@@ -38,13 +38,13 @@ const StatCard = ({
 
 const PlaceHeader = ({ place }) => {
   return (
-    <section className="mb-10 rounded-3xl border border-white/10 bg-slate-900/60 p-8 backdrop-blur-xl">
+    <section className="mb-10 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
 
       {/* Top */}
 
       <div className="flex flex-wrap items-center gap-3">
 
-        <span className="flex items-center gap-2 rounded-full bg-cyan-500/15 px-4 py-2 text-sm font-semibold text-cyan-400">
+        <span className="flex items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-600">
           <FiTag />
           {place.category || "Other"}
         </span>
@@ -59,17 +59,17 @@ const PlaceHeader = ({ place }) => {
 
       {/* Title */}
 
-      <h1 className="mt-6 text-4xl font-black tracking-tight text-white md:text-5xl lg:text-6xl">
+      <h1 className="mt-6 text-4xl font-black tracking-tight text-slate-900 md:text-5xl lg:text-6xl">
         {place.name}
       </h1>
 
       {/* Location */}
 
-      <div className="mt-5 flex flex-wrap items-center gap-3 text-slate-400">
+      <div className="mt-5 flex flex-wrap items-center gap-3 text-slate-500">
 
         <div className="flex items-center gap-2">
 
-          <FiMapPin className="text-cyan-400" />
+          <FiMapPin className="text-blue-600" />
 
           <span className="text-lg">
             {place.city}
@@ -111,7 +111,7 @@ const PlaceHeader = ({ place }) => {
           icon={<FiBookmark />}
           title="Saves"
           value={place.saves || 0}
-          color="text-cyan-400"
+          color="text-blue-600"
         />
 
         <StatCard

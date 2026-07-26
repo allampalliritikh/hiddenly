@@ -34,7 +34,23 @@ const loginValidation = [
     .withMessage("Password is required"),
 ];
 
+const forgotPasswordValidation = [
+  body("email")
+    .isEmail()
+    .withMessage("Please provide a valid email"),
+];
+
+const resetPasswordValidation = [
+  body("password")
+    .isLength({ min: 6 })
+    .withMessage(
+      "Password must be at least 6 characters"
+    ),
+];
+
 module.exports = {
   registerValidation,
   loginValidation,
+  forgotPasswordValidation,
+  resetPasswordValidation,
 };

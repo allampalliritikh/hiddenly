@@ -128,13 +128,13 @@ const Register = () => {
 
   return (
     <div className="flex min-h-screen items-center justify-center px-6 py-16">
-      <div className="w-full max-w-2xl rounded-3xl border border-white/10 bg-white/5 p-10 backdrop-blur-xl">
+      <div className="w-full max-w-2xl rounded-3xl border border-slate-200 bg-white p-10 shadow-xl shadow-slate-200/60">
 
-        <h1 className="mb-2 text-center text-4xl font-bold text-white">
+        <h1 className="mb-2 text-center text-4xl font-bold text-slate-900">
           Join Hiddenly
         </h1>
 
-        <p className="mb-10 text-center text-slate-400">
+        <p className="mb-10 text-center text-slate-500">
           Discover hidden places with locals.
         </p>
 

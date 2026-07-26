@@ -12,13 +12,13 @@ const AvatarUpload = ({
           <img
             src={preview}
             alt="Avatar"
-            className="h-32 w-32 rounded-full border-4 border-cyan-500 object-cover"
+            className="h-32 w-32 rounded-full border-4 border-blue-600 object-cover"
           />
         ) : (
-          <div className="flex h-32 w-32 items-center justify-center rounded-full border-2 border-dashed border-cyan-500 bg-slate-900/60 transition group-hover:border-cyan-400">
+          <div className="flex h-32 w-32 items-center justify-center rounded-full border-2 border-dashed border-blue-400 bg-slate-50 transition group-hover:border-blue-500">
             <FiCamera
               size={34}
-              className="text-cyan-400"
+              className="text-blue-600"
             />
           </div>
         )}
@@ -38,7 +38,7 @@ const AvatarUpload = ({
         />
       </label>
 
-      <p className="mt-3 text-sm text-slate-400">
+      <p className="mt-3 text-sm text-slate-500">
         Upload Profile Picture
       </p>
     </div>

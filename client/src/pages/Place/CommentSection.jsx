@@ -85,12 +85,12 @@ const CommentSection = ({ experienceId }) => {
   };
 
   return (
-    <div className="mt-8 rounded-3xl border border-white/10 bg-white/5 p-6">
+    <div className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
       <div className="mb-6 flex items-center justify-between">
-        <h3 className="flex items-center gap-3 text-2xl font-semibold text-white">
+        <h3 className="flex items-center gap-3 text-2xl font-semibold text-slate-900">
           Comments
 
-          <span className="rounded-full bg-cyan-500/20 px-3 py-1 text-sm font-medium text-cyan-400">
+          <span className="rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-blue-600">
             {comments.length}
           </span>
         </h3>
@@ -106,19 +106,19 @@ const CommentSection = ({ experienceId }) => {
             setText(e.target.value)
           }
           placeholder="Share your thoughts..."
-          className="flex-1 rounded-2xl bg-slate-900/60 p-4 text-white outline-none placeholder:text-slate-500"
+          className="flex-1 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-slate-900 outline-none placeholder:text-slate-400 focus:border-blue-500"
         />
 
         <button
           disabled={loading}
-          className="rounded-2xl bg-cyan-500 px-6 font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:opacity-60"
+          className="rounded-2xl bg-blue-600 px-6 font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-60"
         >
           {loading ? "Posting..." : "Post"}
         </button>
       </form>
 
       {comments.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-white/10 py-12 text-center text-slate-500">
+        <div className="rounded-2xl border border-dashed border-slate-200 py-12 text-center text-slate-500">
           No comments yet. Be the first to comment.
         </div>
       ) : (
@@ -126,7 +126,7 @@ const CommentSection = ({ experienceId }) => {
           {comments.map((comment) => (
             <div
               key={comment._id}
-              className="rounded-2xl border border-white/10 bg-slate-900/50 p-5 transition-all duration-300 hover:border-cyan-500/40 hover:bg-slate-900/70"
+              className="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all duration-300 hover:border-blue-300 hover:bg-white"
             >
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
@@ -140,8 +140,8 @@ const CommentSection = ({ experienceId }) => {
                         className="h-11 w-11 cursor-pointer rounded-full object-cover"
                       />
                     ) : (
-                      <div className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-cyan-500/20">
-                        <FiUser className="text-cyan-400" />
+                      <div className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-blue-50">
+                        <FiUser className="text-blue-600" />
                       </div>
                     )}
                   </UserHoverCard>
@@ -150,7 +150,7 @@ const CommentSection = ({ experienceId }) => {
                     <UserHoverCard
                       username={comment.user.username}
                     >
-                      <p className="cursor-pointer font-semibold text-white transition hover:text-cyan-400">
+                      <p className="cursor-pointer font-semibold text-slate-900 transition hover:text-blue-600">
                         {comment.user.fullName}
                       </p>
                     </UserHoverCard>
@@ -158,7 +158,7 @@ const CommentSection = ({ experienceId }) => {
                     <UserHoverCard
                       username={comment.user.username}
                     >
-                      <p className="cursor-pointer text-sm text-slate-400 transition hover:text-cyan-400">
+                      <p className="cursor-pointer text-sm text-slate-500 transition hover:text-blue-600">
                         @{comment.user.username} •{" "}
                         {timeAgo(comment.createdAt)}
                       </p>
@@ -171,14 +171,14 @@ const CommentSection = ({ experienceId }) => {
                     onClick={() =>
                       handleDelete(comment._id)
                     }
-                    className="text-red-400 transition hover:scale-110 hover:text-red-300"
+                    className="text-red-600 transition hover:scale-110 hover:text-red-500"
                   >
                     <FiTrash2 size={18} />
                   </button>
                 )}
               </div>
 
-              <p className="mt-4 whitespace-pre-wrap leading-7 text-slate-300">
+              <p className="mt-4 whitespace-pre-wrap leading-7 text-slate-600">
                 {comment.text}
               </p>
 
@@ -192,7 +192,7 @@ const CommentSection = ({ experienceId }) => {
                           : comment._id
                       )
                     }
-                    className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-sm font-medium text-cyan-400 transition-all hover:border-cyan-400 hover:bg-cyan-500/20"
+                    className="rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-sm font-medium text-blue-600 transition-all hover:border-blue-300 hover:bg-blue-100"
                   >
                     {activeReply === comment._id
                       ? "Hide Replies"

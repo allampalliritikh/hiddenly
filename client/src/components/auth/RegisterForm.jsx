@@ -28,7 +28,7 @@ const RegisterForm = ({
         value={formData.fullName}
         onChange={handleChange}
         placeholder="Full Name"
-        className="w-full rounded-2xl border border-white/10 bg-slate-900/60 px-5 py-4 text-white outline-none focus:border-cyan-500"
+        className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
         required
       />
 
@@ -38,7 +38,7 @@ const RegisterForm = ({
         value={formData.username}
         onChange={handleChange}
         placeholder="Username"
-        className="w-full rounded-2xl border border-white/10 bg-slate-900/60 px-5 py-4 text-white outline-none focus:border-cyan-500"
+        className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
         required
       />
 
@@ -48,7 +48,7 @@ const RegisterForm = ({
         value={formData.email}
         onChange={handleChange}
         placeholder="Email"
-        className="w-full rounded-2xl border border-white/10 bg-slate-900/60 px-5 py-4 text-white outline-none focus:border-cyan-500"
+        className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
         required
       />
 
@@ -58,7 +58,7 @@ const RegisterForm = ({
         value={formData.password}
         onChange={handleChange}
         placeholder="Password"
-        className="w-full rounded-2xl border border-white/10 bg-slate-900/60 px-5 py-4 text-white outline-none focus:border-cyan-500"
+        className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
         required
       />
 
@@ -72,7 +72,7 @@ const RegisterForm = ({
         value={formData.confirmPassword}
         onChange={handleChange}
         placeholder="Confirm Password"
-        className="w-full rounded-2xl border border-white/10 bg-slate-900/60 px-5 py-4 text-white outline-none focus:border-cyan-500"
+        className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
         required
       />
 
@@ -82,7 +82,7 @@ const RegisterForm = ({
         value={formData.bio}
         onChange={handleChange}
         placeholder="Tell us something about yourself..."
-        className="w-full rounded-2xl border border-white/10 bg-slate-900/60 px-5 py-4 text-white outline-none focus:border-cyan-500"
+        className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
       />
 
       <input
@@ -91,7 +91,7 @@ const RegisterForm = ({
         value={formData.city}
         onChange={handleChange}
         placeholder="City"
-        className="w-full rounded-2xl border border-white/10 bg-slate-900/60 px-5 py-4 text-white outline-none focus:border-cyan-500"
+        className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
       />
 
       <InterestSelector
@@ -102,7 +102,7 @@ const RegisterForm = ({
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-2xl bg-cyan-500 py-4 font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:opacity-60"
+        className="w-full rounded-2xl bg-blue-600 py-4 font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-60"
       >
         {loading
           ? "Creating Account..."

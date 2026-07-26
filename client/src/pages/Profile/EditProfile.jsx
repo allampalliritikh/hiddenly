@@ -280,42 +280,42 @@ export default function EditProfile() {
 
   if (loading) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-950">
-      <div className="h-12 w-12 animate-spin rounded-full border-4 border-cyan-500 border-t-transparent"></div>
+    <div className="flex min-h-screen items-center justify-center bg-slate-50">
+      <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
     </div>
   );
 }
     return (
-    <div className="min-h-screen bg-slate-950 pb-16">
+    <div className="min-h-screen bg-slate-50 pb-16">
 
-      {/* Cover */}
+      <section className="mx-auto max-w-5xl px-6 py-12">
 
-      <div className="relative h-72 overflow-hidden">
+        <div className="overflow-hidden rounded-[32px] border border-slate-200 bg-white shadow-xl shadow-slate-200/60">
 
-        <div className="absolute inset-0 bg-gradient-to-r from-cyan-600 via-sky-500 to-indigo-600" />
+          {/* Cover */}
 
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600')] bg-cover bg-center opacity-20" />
+          <div className="relative h-72 overflow-hidden">
 
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-sky-500 to-indigo-600" />
 
-        <button
-          onClick={() => navigate(-1)}
-          className="absolute left-6 top-6 flex h-11 w-11 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-xl transition hover:bg-black/60"
-        >
-          <FiArrowLeft size={18} />
-        </button>
+            <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600')] bg-cover bg-center opacity-20" />
 
-      </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 
-      <div className="mx-auto max-w-5xl px-6">
+            <button
+              onClick={() => navigate(-1)}
+              className="absolute left-6 top-6 flex h-11 w-11 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-xl transition hover:bg-black/60"
+            >
+              <FiArrowLeft size={18} />
+            </button>
 
-        <div className="-mt-24 overflow-hidden rounded-[32px] border border-white/10 bg-slate-900/70 shadow-2xl backdrop-blur-2xl">
+          </div>
 
-          {/* Header */}
+          <div className="relative px-8 pb-10">
 
-          <div className="px-8 pb-6 pt-8">
+            {/* Header */}
 
-            <div className="flex flex-col gap-8 lg:flex-row">
+            <div className="-mt-20 flex flex-col items-center gap-8 lg:flex-row lg:items-end">
 
               {/* Avatar */}
 
@@ -330,13 +330,13 @@ export default function EditProfile() {
                     <img
                       src={form.avatar}
                       alt="Avatar"
-                      className="h-40 w-40 rounded-full border-[6px] border-slate-900 object-cover shadow-[0_15px_45px_rgba(0,0,0,.45)]"
+                      className="h-40 w-40 rounded-full border-[6px] border-white object-cover shadow-[0_15px_45px_rgba(0,0,0,.15)]"
                     />
                   ) : (
-                    <div className="flex h-40 w-40 items-center justify-center rounded-full border-[6px] border-slate-900 bg-cyan-500/20">
+                    <div className="flex h-40 w-40 items-center justify-center rounded-full border-[6px] border-white bg-blue-50">
                       <FiUser
                         size={72}
-                        className="text-cyan-400"
+                        className="text-blue-600"
                       />
                     </div>
                   )}
@@ -367,7 +367,7 @@ export default function EditProfile() {
                 <button
                   type="button"
                   onClick={handleAvatarClick}
-                  className="mt-5 flex items-center gap-2 rounded-2xl bg-cyan-500 px-5 py-2 font-semibold text-slate-950 transition hover:bg-cyan-400"
+                  className="mt-5 flex items-center gap-2 rounded-2xl bg-blue-600 px-5 py-2 font-semibold text-white shadow-sm transition hover:bg-blue-700"
                 >
                   <FiCamera />
                   Change Photo
@@ -377,18 +377,22 @@ export default function EditProfile() {
 
               {/* Right */}
 
-              <div className="flex-1">
+              <div className="flex-1 pb-2 text-center lg:text-left">
 
-                <h1 className="text-4xl font-black tracking-tight text-white">
+                <h1 className="text-4xl font-black tracking-tight text-slate-900">
                   Edit Profile
                 </h1>
 
-                <p className="mt-2 text-slate-400">
+                <p className="mt-2 text-slate-500">
                   Keep your Hiddenly profile updated so
                   travelers know more about you.
                 </p>
 
-                <div className="mt-8">
+              </div>
+
+            </div>
+
+            <div className="mt-10">
 
                   <form
                     onSubmit={handleSave}
@@ -399,7 +403,7 @@ export default function EditProfile() {
 
                       <div>
 
-                        <label className="mb-2 block text-sm font-semibold text-slate-300">
+                        <label className="mb-2 block text-sm font-semibold text-slate-700">
                           Full Name
                         </label>
 
@@ -413,7 +417,7 @@ export default function EditProfile() {
   value={form.fullName}
   onChange={handleChange}
   placeholder="Enter full name"
-  className="w-full rounded-xl border border-white/10 bg-slate-950/60 py-3 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/40"
+  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-12 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
 />
 
                         </div>
@@ -424,7 +428,7 @@ export default function EditProfile() {
 
                       <div>
 
-                        <label className="mb-2 block text-sm font-semibold text-slate-300">
+                        <label className="mb-2 block text-sm font-semibold text-slate-700">
                           Username
                         </label>
 
@@ -440,7 +444,7 @@ export default function EditProfile() {
                             value={form.username}
                             onChange={handleChange}
                             placeholder="username"
-                            className="w-full rounded-xl border border-white/10 bg-slate-950/60 py-3 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/40"
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-12 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                           />
 
                         </div>
@@ -451,7 +455,7 @@ export default function EditProfile() {
 
                       <div>
 
-                        <label className="mb-2 block text-sm font-semibold text-slate-300">
+                        <label className="mb-2 block text-sm font-semibold text-slate-700">
                           City
                         </label>
 
@@ -465,7 +469,7 @@ export default function EditProfile() {
                             value={form.city}
                             onChange={handleChange}
                             placeholder="Your city"
-                            className="w-full rounded-xl border border-white/10 bg-slate-950/60 py-3 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/40"
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-12 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                           />
 
                         </div>
@@ -476,7 +480,7 @@ export default function EditProfile() {
 
                       <div>
 
-                        <label className="mb-2 block text-sm font-semibold text-slate-300">
+                        <label className="mb-2 block text-sm font-semibold text-slate-700">
                           Website
                         </label>
 
@@ -490,7 +494,7 @@ export default function EditProfile() {
                             value={form.website}
                             onChange={handleChange}
                             placeholder="https://example.com"
-                            className="w-full rounded-xl border border-white/10 bg-slate-950/60 py-3 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/40"
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-12 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                           />
 
                         </div>
@@ -501,7 +505,7 @@ export default function EditProfile() {
 
                       <div className="md:col-span-2">
 
-                        <label className="mb-2 block text-sm font-semibold text-slate-300">
+                        <label className="mb-2 block text-sm font-semibold text-slate-700">
                           Instagram
                         </label>
 
@@ -515,7 +519,7 @@ export default function EditProfile() {
                             value={form.instagram}
                             onChange={handleChange}
                             placeholder="@yourusername"
-                            className="w-full rounded-xl border border-white/10 bg-slate-950/60 py-3 pl-12 pr-4 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/40"
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-12 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                           />
 
                         </div>
@@ -526,7 +530,7 @@ export default function EditProfile() {
 
                       <div className="md:col-span-2">
 
-                        <label className="mb-2 block text-sm font-semibold text-slate-300">
+                        <label className="mb-2 block text-sm font-semibold text-slate-700">
                           Bio
                         </label>
 
@@ -537,7 +541,7 @@ export default function EditProfile() {
                           value={form.bio}
                           onChange={handleChange}
                           placeholder="Tell the Hiddenly community something about yourself..."
-                          className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/40"
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                         />
 
                         <div className="mt-2 flex justify-end">
@@ -556,7 +560,7 @@ export default function EditProfile() {
 
                       <div className="md:col-span-2">
 
-                        <label className="mb-2 block text-sm font-semibold text-slate-300">
+                        <label className="mb-2 block text-sm font-semibold text-slate-700">
                           Interests
                         </label>
 
@@ -576,13 +580,13 @@ export default function EditProfile() {
                               }
                             }}
                             placeholder="Add an interest..."
-                            className="flex-1 rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/40"
+                            className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                           />
 
                           <button
                             type="button"
                             onClick={addInterest}
-                            className="flex items-center gap-2 rounded-xl bg-cyan-500 px-6 font-semibold text-slate-950 transition hover:bg-cyan-400"
+                            className="flex items-center gap-2 rounded-xl bg-blue-600 px-6 font-semibold text-white shadow-sm transition hover:bg-blue-700"
                           >
                             <FiPlus />
                             Add
@@ -599,7 +603,7 @@ export default function EditProfile() {
 
                                 <div
                                   key={interest}
-                                  className="flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-cyan-300"
+                                  className="flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-blue-700"
                                 >
 
                                   <span>
@@ -633,12 +637,12 @@ export default function EditProfile() {
 
                     {/* Footer */}
 
-                    <div className="mt-10 flex flex-col justify-end gap-4 border-t border-white/10 pt-8 sm:flex-row">
+                    <div className="mt-10 flex flex-col justify-end gap-4 border-t border-slate-200 pt-8 sm:flex-row">
 
                       <button
                         type="button"
                         onClick={() => navigate(-1)}
-                        className="rounded-xl border border-white/10 px-6 py-3 font-medium text-slate-300 transition hover:bg-white/5"
+                        className="rounded-xl border border-slate-200 px-6 py-3 font-medium text-slate-600 transition hover:bg-slate-50"
                       >
                         Cancel
                       </button>
@@ -649,12 +653,12 @@ export default function EditProfile() {
                           saving ||
                           uploading
                         }
-                        className="flex items-center justify-center gap-3 rounded-xl bg-cyan-500 px-8 py-3 font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="flex items-center justify-center gap-3 rounded-xl bg-blue-600 px-8 py-3 font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
                       >
 
                         {saving ? (
                           <>
-  <div className="h-5 w-5 animate-spin rounded-full border-2 border-slate-950 border-t-transparent"></div>
+  <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent"></div>
   Saving...
 </>
                         ) : (
@@ -670,17 +674,13 @@ export default function EditProfile() {
 
                   </form>
 
-                </div>
-
-              </div>
-
             </div>
 
           </div>
 
         </div>
 
-      </div>
+      </section>
 
     </div>
   );

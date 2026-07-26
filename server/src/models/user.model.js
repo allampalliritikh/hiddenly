@@ -70,6 +70,11 @@ instagram: {
       default: "user",
     },
 
+    isBanned: {
+      type: Boolean,
+      default: false,
+    },
+
     savedPlaces: [
       {
         type: mongoose.Schema.Types.ObjectId,
@@ -106,6 +111,18 @@ followersCount: {
 followingCount: {
   type: Number,
   default: 0,
+},
+
+resetPasswordToken: {
+  type: String,
+  default: undefined,
+  select: false,
+},
+
+resetPasswordExpires: {
+  type: Date,
+  default: undefined,
+  select: false,
 },
   },
   {

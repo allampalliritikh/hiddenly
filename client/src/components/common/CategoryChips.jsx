@@ -32,14 +32,13 @@ const CategoryChips = () => {
                   py-3
                   text-sm
                   font-medium
-                  backdrop-blur-xl
                   transition-all
                   duration-300
                   active:scale-95
                   ${
                     isActive
-                      ? "border-cyan-400 bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/30"
-                      : "border-white/10 bg-white/5 text-slate-200 hover:-translate-y-1 hover:border-cyan-400/50 hover:bg-cyan-500/10 hover:text-cyan-300"
+                      ? "border-blue-600 bg-blue-600 text-white shadow-md shadow-blue-200"
+                      : "border-slate-200 bg-white text-slate-600 hover:-translate-y-1 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600"
                   }
                 `}
               >

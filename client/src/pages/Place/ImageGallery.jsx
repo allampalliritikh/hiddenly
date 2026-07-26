@@ -174,7 +174,7 @@ useEffect(() => {
       onClick={() => setSelectedImage(index)}
       className={`overflow-hidden rounded-xl transition ${
         selectedImage === index
-          ? "ring-2 ring-cyan-400"
+          ? "ring-2 ring-blue-500"
           : "opacity-60 hover:opacity-100"
       }`}
     >

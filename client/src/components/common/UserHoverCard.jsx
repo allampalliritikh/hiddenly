@@ -89,10 +89,10 @@ const UserHoverCard = ({
       </Link>
 
       {open && (
-        <div className="absolute left-0 top-full z-50 mt-3 w-80 rounded-3xl border border-white/10 bg-slate-950 p-6 shadow-2xl">
+        <div className="absolute left-0 top-full z-50 mt-3 w-80 rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl">
 
           {loading ? (
-            <div className="text-center text-slate-400">
+            <div className="text-center text-slate-500">
               Loading...
             </div>
           ) : (
@@ -109,16 +109,16 @@ const UserHoverCard = ({
                       className="h-20 w-20 rounded-full object-cover"
                     />
                   ) : (
-                    <div className="h-20 w-20 rounded-full bg-cyan-500" />
+                    <div className="h-20 w-20 rounded-full bg-blue-600" />
                   )}
 
                   <div>
 
-                    <h3 className="text-xl font-bold text-white">
+                    <h3 className="text-xl font-bold text-slate-900">
                       {profile.user.fullName}
                     </h3>
 
-                    <p className="text-slate-400">
+                    <p className="text-slate-500">
                       @{profile.user.username}
                     </p>
 
@@ -126,7 +126,7 @@ const UserHoverCard = ({
 
                 </div>
 
-                <p className="mt-5 text-slate-300">
+                <p className="mt-5 text-slate-600">
                   {profile.user.bio ||
                     "No bio yet."}
                 </p>
@@ -134,31 +134,31 @@ const UserHoverCard = ({
                 <div className="mt-6 flex justify-between text-center">
 
                   <div>
-                    <h4 className="text-xl font-bold text-white">
+                    <h4 className="text-xl font-bold text-slate-900">
                       {profile.totalPlaces}
                     </h4>
 
-                    <p className="text-sm text-slate-400">
+                    <p className="text-sm text-slate-500">
                       Places
                     </p>
                   </div>
 
                   <div>
-                    <h4 className="text-xl font-bold text-white">
+                    <h4 className="text-xl font-bold text-slate-900">
                       {profile.totalExperiences}
                     </h4>
 
-                    <p className="text-sm text-slate-400">
+                    <p className="text-sm text-slate-500">
                       Reviews
                     </p>
                   </div>
 
                   <div>
-                    <h4 className="text-xl font-bold text-white">
+                    <h4 className="text-xl font-bold text-slate-900">
                       {followersCount}
                     </h4>
 
-                    <p className="text-sm text-slate-400">
+                    <p className="text-sm text-slate-500">
                       Followers
                     </p>
                   </div>
@@ -169,8 +169,8 @@ const UserHoverCard = ({
                   onClick={handleFollow}
                   className={`mt-6 w-full rounded-2xl py-3 font-semibold transition ${
                     isFollowing
-                      ? "bg-white/10 text-white"
-                      : "bg-cyan-500 text-slate-950 hover:bg-cyan-400"
+                      ? "bg-slate-100 text-slate-700"
+                      : "bg-blue-600 text-white hover:bg-blue-700"
                   }`}
                 >
                   {isFollowing

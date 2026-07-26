@@ -3,6 +3,10 @@ const cors = require("cors");
 const helmet = require("helmet");
 const morgan = require("morgan");
 const cookieParser = require("cookie-parser");
+const {
+  apiLimiter,
+} = require("./middleware/rateLimit.middleware");
+const sanitizeInput = require("./middleware/sanitize.middleware");
 const placeRoutes = require("./routes/place.routes");
 const experienceRoutes = require("./routes/experience.routes");
 const authRoutes = require("./routes/auth.routes");
@@ -11,6 +15,10 @@ const userRoutes = require("./routes/user.routes");
 const commentRoutes = require("./routes/comment.routes");
 const notificationRoutes = require("./routes/notification.routes");
 const replyRoutes = require("./routes/reply.routes");
+const reportRoutes = require("./routes/report.routes");
+const searchRoutes = require("./routes/search.routes");
+const collectionRoutes = require("./routes/collection.routes");
+const adminRoutes = require("./routes/admin.routes");
 
 const app = express();
 
@@ -21,6 +29,8 @@ app.use(morgan("dev"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+app.use(sanitizeInput);
+app.use("/api", apiLimiter);
 
 // Routes
 app.use("/api/auth", authRoutes);
@@ -31,6 +41,10 @@ app.use("/api/users", userRoutes);
 app.use("/api/comments", commentRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/replies", replyRoutes);
+app.use("/api/reports", reportRoutes);
+app.use("/api/search", searchRoutes);
+app.use("/api/collections", collectionRoutes);
+app.use("/api/admin", adminRoutes);
 
 // Health Check Route
 app.get("/", (req, res) => {

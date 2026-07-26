@@ -129,19 +129,19 @@ const FollowListModal = ({
       onClick={onClose}
     >
       <div
-        className="flex max-h-[80vh] w-full max-w-md flex-col overflow-hidden rounded-3xl border border-white/10 bg-slate-950 shadow-2xl"
+        className="flex max-h-[80vh] w-full max-w-md flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
 
-        <div className="flex items-center justify-between border-b border-white/10 p-6">
-          <h3 className="text-xl font-bold capitalize text-white">
+        <div className="flex items-center justify-between border-b border-slate-100 p-6">
+          <h3 className="text-xl font-bold capitalize text-slate-900">
             {type}
           </h3>
 
           <button
             onClick={onClose}
-            className="rounded-full p-2 text-slate-400 transition hover:bg-white/10 hover:text-white"
+            className="rounded-full p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-900"
           >
             <FiX size={20} />
           </button>
@@ -149,7 +149,7 @@ const FollowListModal = ({
 
         {/* Search */}
 
-        <div className="border-b border-white/10 p-4">
+        <div className="border-b border-slate-100 p-4">
           <div className="relative">
             <FiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
 
@@ -157,7 +157,7 @@ const FollowListModal = ({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={`Search ${type}...`}
-              className="w-full rounded-xl border border-white/10 bg-slate-900/60 py-2.5 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/40"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-11 pr-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
             />
           </div>
         </div>
@@ -172,21 +172,21 @@ const FollowListModal = ({
                   key={i}
                   className="flex items-center gap-3 animate-pulse"
                 >
-                  <div className="h-12 w-12 rounded-full bg-slate-800/70" />
+                  <div className="h-12 w-12 rounded-full bg-slate-100" />
 
                   <div className="flex-1 space-y-2">
-                    <div className="h-3 w-32 rounded bg-slate-800/70" />
-                    <div className="h-3 w-20 rounded bg-slate-800/70" />
+                    <div className="h-3 w-32 rounded bg-slate-100" />
+                    <div className="h-3 w-20 rounded bg-slate-100" />
                   </div>
                 </div>
               ))}
             </div>
           ) : filteredUsers.length === 0 ? (
             <div className="flex flex-col items-center gap-3 py-16 text-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-cyan-500/10">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-50">
                 <FiUser
                   size={28}
-                  className="text-cyan-400"
+                  className="text-blue-600"
                 />
               </div>
 
@@ -203,7 +203,7 @@ const FollowListModal = ({
               {filteredUsers.map((u) => (
                 <div
                   key={u._id}
-                  className="flex items-center justify-between gap-3 rounded-2xl p-3 transition hover:bg-white/5"
+                  className="flex items-center justify-between gap-3 rounded-2xl p-3 transition hover:bg-slate-50"
                 >
                   <button
                     onClick={() =>
@@ -218,13 +218,13 @@ const FollowListModal = ({
                         className="h-12 w-12 shrink-0 rounded-full object-cover"
                       />
                     ) : (
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-cyan-500/20">
-                        <FiUser className="text-cyan-400" />
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-50">
+                        <FiUser className="text-blue-600" />
                       </div>
                     )}
 
                     <div className="min-w-0">
-                      <p className="truncate font-semibold text-white">
+                      <p className="truncate font-semibold text-slate-900">
                         {u.fullName}
                       </p>
 
@@ -244,8 +244,8 @@ const FollowListModal = ({
                       }
                       className={`shrink-0 rounded-xl px-4 py-2 text-sm font-semibold transition disabled:opacity-60 ${
                         u.isFollowing
-                          ? "border border-white/10 bg-white/5 text-white hover:border-red-400 hover:text-red-400"
-                          : "bg-cyan-500 text-slate-950 hover:bg-cyan-400"
+                          ? "border border-slate-200 bg-white text-slate-700 hover:border-red-300 hover:text-red-600"
+                          : "bg-blue-600 text-white shadow-sm hover:bg-blue-700"
                       }`}
                     >
                       {pendingId === u._id

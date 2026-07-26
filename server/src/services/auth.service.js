@@ -1,4 +1,5 @@
 const bcrypt = require("bcryptjs");
+const crypto = require("crypto");
 const User = require("../models/user.model");
 const generateToken = require("../utils/generateToken");
 const uploadToCloudinary = require("../utils/uploadToCloudinary");
@@ -112,6 +113,12 @@ const login = async ({
     );
   }
 
+  if (user.isBanned) {
+    throw new Error(
+      "Your account has been suspended. Contact support if you believe this is a mistake."
+    );
+  }
+
   const token = generateToken(user._id);
 
   return {
@@ -149,8 +156,89 @@ const getMe = async (userId) => {
   return user;
 };
 
+// ================= FORGOT PASSWORD =================
+
+const forgotPassword = async (email) => {
+  const user = await User.findOne({ email });
+
+  // Deliberately don't throw "user not found" — that
+  // would let an attacker enumerate registered emails.
+  // Caller always gets a generic success response.
+  if (!user) {
+    return { rawToken: null, user: null };
+  }
+
+  const rawToken = crypto
+    .randomBytes(32)
+    .toString("hex");
+
+  const hashedToken = crypto
+    .createHash("sha256")
+    .update(rawToken)
+    .digest("hex");
+
+  user.resetPasswordToken = hashedToken;
+  user.resetPasswordExpires =
+    Date.now() + 30 * 60 * 1000; // 30 minutes
+
+  await user.save();
+
+  return { rawToken, user };
+};
+
+// ================= RESET PASSWORD =================
+
+const resetPassword = async (
+  rawToken,
+  newPassword
+) => {
+  const hashedToken = crypto
+    .createHash("sha256")
+    .update(rawToken)
+    .digest("hex");
+
+  const user = await User.findOne({
+    resetPasswordToken: hashedToken,
+    resetPasswordExpires: { $gt: Date.now() },
+  }).select(
+    "+resetPasswordToken +resetPasswordExpires"
+  );
+
+  if (!user) {
+    throw new Error(
+      "Reset link is invalid or has expired."
+    );
+  }
+
+  user.password = await bcrypt.hash(
+    newPassword,
+    10
+  );
+
+  user.resetPasswordToken = undefined;
+  user.resetPasswordExpires = undefined;
+
+  await user.save();
+
+  const token = generateToken(user._id);
+
+  return {
+    token,
+    user: {
+      id: user._id,
+      fullName: user.fullName,
+      username: user.username,
+      email: user.email,
+      avatar: user.avatar,
+      role: user.role,
+    },
+  };
+};
+
 module.exports = {
   register,
   login,
   getMe,
+  forgotPassword,
+  resetPassword,
 };

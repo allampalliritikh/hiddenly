@@ -4,12 +4,17 @@ import {
   FiShare2,
   FiEdit,
   FiTrash2,
+  FiFlag,
+  FiFolder,
 } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 import toast from "react-hot-toast";
 
 import { placeService } from "../../services/place.service";
 import { useAuth } from "../../context/AuthContext";
+import ReportModal from "../../components/common/ReportModal";
+import AddToCollectionModal from "../../components/common/AddToCollectionModal";
 
 const ActionBar = ({
   place,
@@ -17,6 +22,12 @@ const ActionBar = ({
 }) => {
   const { user, isAuthenticated } = useAuth();
   const navigate = useNavigate();
+
+  const [showReportModal, setShowReportModal] =
+    useState(false);
+
+  const [showCollectionModal, setShowCollectionModal] =
+    useState(false);
 
   const isOwner =
   isAuthenticated &&
@@ -151,20 +162,34 @@ const ActionBar = ({
     }
   };
 
-  console.log(user);
-console.log("Owner ID:", place.createdBy?._id);
-console.log("isOwner:", isOwner);
+  const handleReport = () => {
+    if (!isAuthenticated) {
+      toast.error("Please login first.");
+      return;
+    }
+
+    setShowReportModal(true);
+  };
+
+  const handleAddToCollection = () => {
+    if (!isAuthenticated) {
+      toast.error("Please login first.");
+      return;
+    }
+
+    setShowCollectionModal(true);
+  };
 
   return (
-    <div className="my-8 rounded-3xl border border-white/10 bg-slate-900/60 p-6 backdrop-blur-xl">
+    <div className="my-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
 
         <div>
-          <h3 className="text-2xl font-bold text-white">
+          <h3 className="text-2xl font-bold text-slate-900">
             Love this place?
           </h3>
 
-          <p className="mt-2 text-slate-400">
+          <p className="mt-2 text-slate-500">
             Support local discoveries by liking,
             saving, or sharing this hidden gem.
           </p>
@@ -176,8 +201,8 @@ console.log("isOwner:", isOwner);
             onClick={handleLike}
             className={`flex items-center gap-2 rounded-2xl px-5 py-3 font-medium transition-all duration-300 ${
               place.isLiked
-                ? "bg-rose-500 text-white shadow-lg shadow-rose-500/30"
-                : "border border-white/10 bg-white/5 text-white hover:bg-rose-500 hover:text-white"
+                ? "bg-rose-500 text-white shadow-lg shadow-rose-200"
+                : "border border-slate-200 bg-white text-slate-700 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600"
             }`}
           >
             <FiHeart />
@@ -188,8 +213,8 @@ console.log("isOwner:", isOwner);
             onClick={handleSave}
             className={`flex items-center gap-2 rounded-2xl px-5 py-3 font-medium transition-all duration-300 ${
               place.isSaved
-                ? "bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/30"
-                : "border border-white/10 bg-white/5 text-white hover:bg-cyan-500 hover:text-slate-950"
+                ? "bg-blue-600 text-white shadow-lg shadow-blue-200"
+                : "border border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600"
             }`}
           >
             <FiBookmark />
@@ -197,18 +222,36 @@ console.log("isOwner:", isOwner);
           </button>
 
           <button
+            onClick={handleAddToCollection}
+            className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3 font-medium text-slate-700 transition-all duration-300 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600"
+          >
+            <FiFolder />
+            Add to Collection
+          </button>
+
+          <button
             onClick={handleShare}
-            className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 font-medium text-white transition-all duration-300 hover:bg-white hover:text-slate-950"
+            className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3 font-medium text-slate-700 transition-all duration-300 hover:bg-slate-900 hover:text-white"
           >
             <FiShare2 />
             Share
           </button>
 
+          {!isOwner && (
+            <button
+              onClick={handleReport}
+              className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3 font-medium text-slate-600 transition-all duration-300 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600"
+            >
+              <FiFlag />
+              Report
+            </button>
+          )}
+
           {isOwner && (
             <>
               <button
                 onClick={handleEdit}
-                className="flex items-center gap-2 rounded-2xl border border-amber-500/40 bg-amber-500/10 px-5 py-3 font-medium text-amber-300 transition-all duration-300 hover:bg-amber-500 hover:text-white"
+                className="flex items-center gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-3 font-medium text-amber-700 transition-all duration-300 hover:bg-amber-500 hover:text-white"
               >
                 <FiEdit />
                 Edit
@@ -216,7 +259,7 @@ console.log("isOwner:", isOwner);
 
               <button
                 onClick={handleDelete}
-                className="flex items-center gap-2 rounded-2xl border border-red-500/40 bg-red-500/10 px-5 py-3 font-medium text-red-300 transition-all duration-300 hover:bg-red-500 hover:text-white"
+                className="flex items-center gap-2 rounded-2xl border border-red-200 bg-red-50 px-5 py-3 font-medium text-red-700 transition-all duration-300 hover:bg-red-500 hover:text-white"
               >
                 <FiTrash2 />
                 Delete
@@ -226,6 +269,21 @@ console.log("isOwner:", isOwner);
 
         </div>
       </div>
+
+      {showReportModal && (
+        <ReportModal
+          targetType="Place"
+          targetId={place._id}
+          onClose={() => setShowReportModal(false)}
+        />
+      )}
+
+      {showCollectionModal && (
+        <AddToCollectionModal
+          placeId={place._id}
+          onClose={() => setShowCollectionModal(false)}
+        />
+      )}
     </div>
   );
 };
