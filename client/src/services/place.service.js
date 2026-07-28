@@ -39,6 +39,24 @@ export const placeService = {
     return response.data;
   },
 
+  getTrendingPlaces: async (limit = 8) => {
+    const response = await api.get(
+      "/places/trending",
+      { params: { limit } }
+    );
+
+    return response.data;
+  },
+
+  getPersonalizedPlaces: async (limit = 8) => {
+    const response = await api.get(
+      "/places/personalized",
+      { params: { limit } }
+    );
+
+    return response.data;
+  },
+
   // ⭐ NEW
   verifyLocation: async (googleMapsUrl) => {
     const response = await api.post(

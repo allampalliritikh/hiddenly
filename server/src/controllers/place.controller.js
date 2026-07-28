@@ -161,6 +161,56 @@ const getNearbyPlaces = async (req, res) => {
   }
 };
 
+// Get Trending Places
+const getTrendingPlaces = async (req, res) => {
+  try {
+    const limit = Math.min(
+      20,
+      Math.max(1, parseInt(req.query.limit) || 8)
+    );
+
+    const places = await placeService.getTrendingPlaces(
+      limit
+    );
+
+    return res.status(200).json({
+      success: true,
+      data: places,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// Get Personalized Places (requires auth)
+const getPersonalizedPlaces = async (req, res) => {
+  try {
+    const limit = Math.min(
+      20,
+      Math.max(1, parseInt(req.query.limit) || 8)
+    );
+
+    const places =
+      await placeService.getPersonalizedPlaces(
+        req.user._id,
+        limit
+      );
+
+    return res.status(200).json({
+      success: true,
+      data: places,
+    });
+  } catch (error) {
+    return res.status(400).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
 // Get Place By ID
 const getPlaceById = async (req, res) => {
   try {
@@ -334,6 +384,8 @@ module.exports = {
   getPlaceById,
   getSimilarPlaces,
   getNearbyPlaces,
+  getTrendingPlaces,
+  getPersonalizedPlaces,
   updatePlace,
   deletePlace,
   toggleSavePlace,

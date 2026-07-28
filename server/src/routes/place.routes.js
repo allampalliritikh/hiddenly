@@ -8,6 +8,8 @@ const {
   getPlaceById,
   getSimilarPlaces,
   getNearbyPlaces,
+  getTrendingPlaces,
+  getPersonalizedPlaces,
   updatePlace,
   deletePlace,
   toggleSavePlace,
@@ -45,6 +47,12 @@ router.post(
 );
 router.get("/explore", explorePlaces);
 router.get("/nearby", getNearbyPlaces);
+router.get("/trending", getTrendingPlaces);
+router.get(
+  "/personalized",
+  protect,
+  getPersonalizedPlaces
+);
 router.get("/search", searchPlaces);
 
 // Saved Places

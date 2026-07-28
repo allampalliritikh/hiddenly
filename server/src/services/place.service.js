@@ -1,5 +1,6 @@
 const Place = require("../models/place.model");
 const Experience = require("../models/experience.model");
+const User = require("../models/user.model");
 const notificationService = require("./notification.service");
 
 // Create Place
@@ -485,6 +486,191 @@ const getNearbyPlaces = async (
   return withDistance;
 };
 
+// Trending Places — ranked by recent engagement
+// (likes, saves, and fresh experiences), not just raw
+// popularity, so the list actually shifts over time.
+const getTrendingPlaces = async (limit = 8) => {
+  const thirtyDaysAgo = new Date(
+    Date.now() - 30 * 24 * 60 * 60 * 1000
+  );
+
+  const places = await Place.find().populate(
+    "createdBy",
+    "fullName username avatar"
+  );
+
+  const withScores = await Promise.all(
+    places.map(async (place) => {
+      const recentExperienceCount =
+        await Experience.countDocuments({
+          place: place._id,
+          createdAt: { $gte: thirtyDaysAgo },
+        });
+
+      const totalExperiences =
+        await Experience.countDocuments({
+          place: place._id,
+        });
+
+      const experiences = await Experience.find({
+        place: place._id,
+      }).select("rating");
+
+      const averageRating =
+        experiences.length > 0
+          ? Number(
+              (
+                experiences.reduce(
+                  (sum, e) => sum + e.rating,
+                  0
+                ) / experiences.length
+              ).toFixed(1)
+            )
+          : 0;
+
+      const likes = place.likedBy?.length || 0;
+      const saves = place.savedBy?.length || 0;
+
+      // Recent activity is weighted heaviest, so a place
+      // that's picking up steam right now outranks an
+      // old place with a big but stale like count.
+      const trendingScore =
+        likes * 1 +
+        saves * 1.5 +
+        recentExperienceCount * 4 +
+        averageRating * 2;
+
+      const obj = place.toObject();
+
+      return {
+        ...obj,
+        likes,
+        saves,
+        averageRating,
+        totalReviews: totalExperiences,
+        trendingScore,
+      };
+    })
+  );
+
+  return withScores
+    .sort((a, b) => b.trendingScore - a.trendingScore)
+    .slice(0, limit);
+};
+
+// Personalized Places — based on the user's stated
+// interests plus the categories of places they've
+// already liked, saved, or written about, excluding
+// places they've already engaged with.
+const getPersonalizedPlaces = async (
+  userId,
+  limit = 8
+) => {
+  const user = await User.findById(userId).select(
+    "interests savedPlaces"
+  );
+
+  if (!user) {
+    throw new Error("User not found.");
+  }
+
+  const likedPlaces = await Place.find({
+    likedBy: userId,
+  }).select("category");
+
+  const experiencedPlaceIds = await Experience.find({
+    user: userId,
+  }).distinct("place");
+
+  const engagedCategories = new Set([
+    ...(user.interests || []).map((i) =>
+      i.toLowerCase()
+    ),
+    ...likedPlaces.map((p) =>
+      p.category?.toLowerCase()
+    ),
+  ]);
+
+  const excludeIds = [
+    ...(user.savedPlaces || []),
+    ...likedPlaces.map((p) => p._id),
+    ...experiencedPlaceIds,
+  ];
+
+  let candidates = [];
+
+  if (engagedCategories.size > 0) {
+    candidates = await Place.find({
+      _id: { $nin: excludeIds },
+      category: {
+        $in: Array.from(engagedCategories).map(
+          (c) =>
+            new RegExp(
+              `^${c.replace(
+                /[.*+?^${}()|[\]\\]/g,
+                "\\$&"
+              )}$`,
+              "i"
+            )
+        ),
+      },
+    })
+      .populate("createdBy", "fullName username avatar")
+      .limit(limit * 2);
+  }
+
+  // Not enough personalized matches yet — top up with
+  // generally well-liked places so the section is never
+  // empty for newer users.
+  if (candidates.length < limit) {
+    const fallback = await Place.find({
+      _id: {
+        $nin: [
+          ...excludeIds,
+          ...candidates.map((c) => c._id),
+        ],
+      },
+    })
+      .populate("createdBy", "fullName username avatar")
+      .sort({ createdAt: -1 })
+      .limit(limit - candidates.length);
+
+    candidates = [...candidates, ...fallback];
+  }
+
+  const withStats = await Promise.all(
+    candidates.slice(0, limit).map(async (place) => {
+      const experiences = await Experience.find({
+        place: place._id,
+      }).select("rating");
+
+      const averageRating =
+        experiences.length > 0
+          ? Number(
+              (
+                experiences.reduce(
+                  (sum, e) => sum + e.rating,
+                  0
+                ) / experiences.length
+              ).toFixed(1)
+            )
+          : 0;
+
+      const obj = place.toObject();
+
+      return {
+        ...obj,
+        averageRating,
+        totalReviews: experiences.length,
+        likes: obj.likedBy?.length || 0,
+        saves: obj.savedBy?.length || 0,
+      };
+    })
+  );
+
+  return withStats;
+};
+
 // Get Place By ID
 const getPlaceById = async (id) => {
   const place = await Place.findById(id).populate(
@@ -727,6 +913,8 @@ module.exports = {
   getPlaceById,
   getSimilarPlaces,
   getNearbyPlaces,
+  getTrendingPlaces,
+  getPersonalizedPlaces,
   updatePlace,
   deletePlace,
   toggleSavePlace,

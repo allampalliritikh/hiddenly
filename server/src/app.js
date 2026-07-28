@@ -19,6 +19,8 @@ const reportRoutes = require("./routes/report.routes");
 const searchRoutes = require("./routes/search.routes");
 const collectionRoutes = require("./routes/collection.routes");
 const adminRoutes = require("./routes/admin.routes");
+const notFound = require("./middleware/notFound.middleware");
+const errorHandler = require("./middleware/errorHandler.middleware");
 
 const app = express();
 
@@ -53,5 +55,11 @@ app.get("/", (req, res) => {
     message: "Welcome to Hiddenly API 🚀",
   });
 });
+
+// 404 handler — must come after all routes
+app.use(notFound);
+
+// Global error handler — must be registered last
+app.use(errorHandler);
 
 module.exports = app;

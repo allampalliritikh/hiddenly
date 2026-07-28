@@ -18,6 +18,7 @@ import SearchResults from "../pages/Search/SearchResults";
 import Collections from "../pages/Collections/Collections";
 import CollectionDetail from "../pages/Collections/CollectionDetail";
 import AdminPanel from "../pages/Admin/AdminPanel";
+import NotFound from "../pages/NotFound/NotFound";
 
 import ProtectedRoute from "./ProtectedRoute";
 
@@ -100,6 +101,10 @@ function AppRoutes() {
               </ProtectedRoute>
             }
           />
+
+          {/* Catch-all 404 — must be the last route
+              inside MainLayout so the navbar still shows */}
+          <Route path="*" element={<NotFound />} />
         </Route>
 
         <Route

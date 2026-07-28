@@ -6,12 +6,15 @@ import "./index.css";
 
 import App from "./App.jsx";
 import AppProviders from "./context/AppProviders.jsx";
+import ErrorBoundary from "./components/common/ErrorBoundary.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <AppProviders>
-      <App />
-    </AppProviders>
+    <ErrorBoundary>
+      <AppProviders>
+        <App />
+      </AppProviders>
+    </ErrorBoundary>
 
     <Toaster
       position="top-right"

@@ -101,11 +101,29 @@ const HiddenlyMap = () => {
           setLocating(false);
         }
       },
-      () => {
+      (geoError) => {
+        console.error("Geolocation error:", geoError);
+
         setLocating(false);
-        toast.error(
-          "Unable to get your location. Please allow location access."
-        );
+
+        if (geoError.code === 1) {
+          toast.error(
+            "Location access is blocked for this site. Check your browser's site settings and allow location."
+          );
+        } else if (geoError.code === 2) {
+          toast.error(
+            "Your location couldn't be determined. Check that Location Services are enabled for your browser in your OS settings."
+          );
+        } else {
+          toast.error(
+            "Location request timed out. Please try again."
+          );
+        }
+      },
+      {
+        enableHighAccuracy: false,
+        timeout: 10000,
+        maximumAge: 60000,
       }
     );
   };
