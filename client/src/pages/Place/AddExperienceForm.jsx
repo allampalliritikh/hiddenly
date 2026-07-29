@@ -84,9 +84,12 @@ const AddExperienceForm = ({ placeId, onSuccess }) => {
         data.append("images", image);
       });
 
-      await experienceService.createExperience(data);
+      const response =
+        await experienceService.createExperience(data);
 
       toast.success("Experience shared successfully!");
+
+      showGamificationToast(response.gamification);
 
       setFormData({
         title: "",

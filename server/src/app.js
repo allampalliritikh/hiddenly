@@ -19,6 +19,7 @@ const reportRoutes = require("./routes/report.routes");
 const searchRoutes = require("./routes/search.routes");
 const collectionRoutes = require("./routes/collection.routes");
 const adminRoutes = require("./routes/admin.routes");
+const gamificationRoutes = require("./routes/gamification.routes");
 const notFound = require("./middleware/notFound.middleware");
 const errorHandler = require("./middleware/errorHandler.middleware");
 
@@ -47,6 +48,7 @@ app.use("/api/reports", reportRoutes);
 app.use("/api/search", searchRoutes);
 app.use("/api/collections", collectionRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/gamification", gamificationRoutes);
 
 // Health Check Route
 app.get("/", (req, res) => {

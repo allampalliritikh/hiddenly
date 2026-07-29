@@ -22,11 +22,18 @@ import {
   FiChevronLeft,
   FiChevronRight,
   FiImage,
+  FiZap,
+  FiAward,
 } from "react-icons/fi";
 import { FaHeart } from "react-icons/fa";
 import toast from "react-hot-toast";
 
 import { userService } from "../../services/user.service";
+import {
+  getXpProgress,
+  getLevelTitle,
+  BADGE_LABELS,
+} from "../../services/gamification.service";
 import { placeService } from "../../services/place.service";
 import FollowListModal from "./FollowListModal";
 
@@ -424,7 +431,7 @@ const Profile = () => {
 
 {/* ========================= STATS ========================= */}
 
-<div className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-5">
+<div className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-6">
 
   {/* Places */}
 
@@ -448,6 +455,34 @@ const Profile = () => {
     <p className="mt-2 text-sm text-slate-500">
 
       Places Shared
+
+    </p>
+
+  </div>
+
+  {/* Level */}
+
+  <div className="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md">
+
+    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-500/10">
+
+      <FiZap
+        size={26}
+        className="text-violet-500"
+      />
+
+    </div>
+
+    <h2 className="text-4xl font-black text-slate-900">
+
+      {profile.user.level || 1}
+
+    </h2>
+
+    <p className="mt-2 text-sm text-slate-500">
+
+      {getLevelTitle(profile.user.level || 1)} ·{" "}
+      {profile.user.xp || 0} XP
 
     </p>
 
@@ -565,6 +600,76 @@ const Profile = () => {
 
     </p>
 
+  </div>
+
+</div>
+
+{/* ========================= XP PROGRESS & BADGES ========================= */}
+
+<div className="mt-6 grid gap-5 lg:grid-cols-3">
+
+  {/* XP Progress */}
+
+  <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-1">
+
+    <div className="flex items-center justify-between">
+      <p className="text-sm font-semibold text-slate-700">
+        Level {profile.user.level || 1} Progress
+      </p>
+
+      <p className="text-xs text-slate-400">
+        {getXpProgress(profile.user.xp || 0).xpToNextLevel}{" "}
+        XP to next level
+      </p>
+    </div>
+
+    <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-slate-100">
+      <div
+        className="h-full rounded-full bg-gradient-to-r from-violet-500 to-blue-500 transition-all duration-500"
+        style={{
+          width: `${
+            getXpProgress(profile.user.xp || 0).percent
+          }%`,
+        }}
+      />
+    </div>
+  </div>
+
+  {/* Badges */}
+
+  <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-2">
+
+    <p className="mb-4 text-sm font-semibold text-slate-700">
+      Badges
+      {profile.user.badges?.length > 0 &&
+        ` (${profile.user.badges.length})`}
+    </p>
+
+    {profile.user.badges?.length > 0 ? (
+      <div className="flex flex-wrap gap-3">
+        {profile.user.badges.map((badgeKey) => {
+          const badge = BADGE_LABELS[badgeKey];
+
+          if (!badge) return null;
+
+          return (
+            <div
+              key={badgeKey}
+              title={badge.label}
+              className="flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-4 py-2 text-sm font-medium text-amber-700"
+            >
+              <span>{badge.emoji}</span>
+              {badge.label}
+            </div>
+          );
+        })}
+      </div>
+    ) : (
+      <div className="flex items-center gap-2 text-sm text-slate-400">
+        <FiAward size={16} />
+        No badges earned yet — start exploring!
+      </div>
+    )}
   </div>
 
 </div>

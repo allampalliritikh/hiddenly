@@ -15,6 +15,7 @@ import {
 import { MapContainer, Marker, TileLayer } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { placeService } from "../../services/place.service";
+import { showGamificationToast } from "../../utils/gamificationToast";
 
 function AddPlace() {
   const navigate = useNavigate();
@@ -264,6 +265,10 @@ data.append(
     ? "Place updated successfully!"
     : "Place published successfully!"
 );
+
+    if (!isEditMode) {
+      showGamificationToast(response.gamification);
+    }
 
     const placeId = isEditMode
   ? id

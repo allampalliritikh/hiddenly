@@ -1,4 +1,5 @@
 const experienceService = require("../services/experience.service");
+const gamificationService = require("../services/gamification.service");
 const cloudinary = require("../config/cloudinary");
 const streamifier = require("streamifier");
 
@@ -44,10 +45,18 @@ const createExperience = async (req, res) => {
         req.user._id
       );
 
+    const gamification = await gamificationService
+      .awardXp(req.user._id, "CREATE_EXPERIENCE")
+      .catch((err) => {
+        console.error("XP award failed:", err.message);
+        return null;
+      });
+
     return res.status(201).json({
       success: true,
       message: "Experience added successfully",
       data: experience,
+      gamification,
     });
   } catch (error) {
     return res.status(400).json({

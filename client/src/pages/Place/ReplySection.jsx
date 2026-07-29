@@ -13,6 +13,7 @@ import { useAuth } from "../../context/AuthContext";
 import UserHoverCard from "../../components/common/UserHoverCard";
 import { replyService } from "../../services/reply.service";
 import { timeAgo } from "../../utils/timeAgo";
+import { showGamificationToast } from "../../utils/gamificationToast";
 
 const ReplySection = ({ commentId }) => {
   const { user, isAuthenticated } = useAuth();
@@ -47,16 +48,21 @@ const ReplySection = ({ commentId }) => {
     try {
       setLoading(true);
 
-      await replyService.createReply(commentId, {
-        text,
-        parentReply: replyingTo?.id || null,
-      });
+      const response = await replyService.createReply(
+        commentId,
+        {
+          text,
+          parentReply: replyingTo?.id || null,
+        }
+      );
 
       setText("");
       setReplyingTo(null);
       await fetchReplies();
 
       toast.success("Reply added.");
+
+      showGamificationToast(response.gamification);
     } catch (err) {
       console.error(err);
 

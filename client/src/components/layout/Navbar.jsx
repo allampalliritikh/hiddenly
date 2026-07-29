@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { HiOutlineMap, HiOutlinePlusCircle } from "react-icons/hi2";
-import { FiLogOut, FiUser, FiSearch, FiFolder, FiShield } from "react-icons/fi";
+import { FiLogOut, FiUser, FiSearch, FiFolder, FiShield, FiAward } from "react-icons/fi";
 
 import { useAuth } from "../../context/AuthContext";
 import NotificationBell from "../common/NotificationBell";
@@ -62,6 +62,14 @@ function Navbar() {
           <NavLink to="/add-place" className={navClass}>
             <HiOutlinePlusCircle size={18} />
             Add Place
+          </NavLink>
+
+          <NavLink
+            to="/leaderboard"
+            className={navClass}
+            title="Leaderboard"
+          >
+            <FiAward size={18} />
           </NavLink>
 
           {!isAuthenticated ? (

@@ -1,4 +1,5 @@
 const commentService = require("../services/comment.service");
+const gamificationService = require("../services/gamification.service");
 
 // Create Comment
 const createComment = async (req, res) => {
@@ -10,9 +11,17 @@ const createComment = async (req, res) => {
         req.body.text
       );
 
+    const gamification = await gamificationService
+      .awardXp(req.user._id, "CREATE_COMMENT")
+      .catch((err) => {
+        console.error("XP award failed:", err.message);
+        return null;
+      });
+
     return res.status(201).json({
       success: true,
       data: comment,
+      gamification,
     });
   } catch (error) {
     return res.status(400).json({

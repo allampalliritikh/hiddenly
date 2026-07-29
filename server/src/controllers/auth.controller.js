@@ -1,4 +1,5 @@
 const authService = require("../services/auth.service");
+const gamificationService = require("../services/gamification.service");
 const { sendEmail } = require("../utils/email.util");
 
 const registerUser = async (req, res) => {
@@ -8,13 +9,18 @@ const registerUser = async (req, res) => {
       req.file
     );
 
-    const { verificationRawToken, ...responseData } =
-      result;
+    const gamification = await gamificationService
+      .awardXp(result.user.id, "REGISTER")
+      .catch((err) => {
+        console.error("XP award failed:", err.message);
+        return null;
+      });
 
     return res.status(201).json({
       success: true,
       message: "User registered successfully",
-      ...responseData,
+      ...result,
+      gamification,
     });
   } catch (error) {
     return res.status(400).json({

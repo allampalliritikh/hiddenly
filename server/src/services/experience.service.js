@@ -1,5 +1,6 @@
 const Experience = require("../models/experience.model");
 const notificationService = require("./notification.service");
+const gamificationService = require("./gamification.service");
 
 const createExperience = async (experienceData, userId) => {
   const mustTry =
@@ -138,6 +139,15 @@ const toggleLikeExperience = async (
         experience: experience._id,
       }
     );
+
+    gamificationService
+      .awardXp(
+        experience.user,
+        "RECEIVE_EXPERIENCE_LIKE"
+      )
+      .catch((err) =>
+        console.error("XP award failed:", err.message)
+      );
   }
 
   await experience.save();

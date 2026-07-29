@@ -1,4 +1,5 @@
 const placeService = require("../services/place.service");
+const gamificationService = require("../services/gamification.service");
 const uploadToCloudinary = require("../utils/uploadToCloudinary");
 const verifyGoogleMapsLocation = require("../utils/locationVerifier");
 
@@ -50,10 +51,18 @@ const createPlace = async (req, res) => {
       images
     );
 
+    const gamification = await gamificationService
+      .awardXp(req.user._id, "CREATE_PLACE")
+      .catch((err) => {
+        console.error("XP award failed:", err.message);
+        return null;
+      });
+
     return res.status(201).json({
       success: true,
       message: "Place created successfully",
       data: place,
+      gamification,
     });
   } catch (error) {
     return res.status(400).json({

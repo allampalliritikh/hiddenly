@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 
 import { authService } from "../../services/auth.service";
 import { useAuth } from "../../context/AuthContext";
+import { showGamificationToast } from "../../utils/gamificationToast";
 
 import RegisterForm from "../../components/auth/RegisterForm";
 
@@ -114,6 +115,8 @@ const Register = () => {
       toast.success(
         "Welcome to Hiddenly!"
       );
+
+      showGamificationToast(response.gamification);
 
       navigate("/");
     } catch (error) {

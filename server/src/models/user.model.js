@@ -75,6 +75,22 @@ instagram: {
       default: false,
     },
 
+    xp: {
+      type: Number,
+      default: 0,
+    },
+
+    level: {
+      type: Number,
+      default: 1,
+    },
+
+    badges: [
+      {
+        type: String,
+      },
+    ],
+
     savedPlaces: [
       {
         type: mongoose.Schema.Types.ObjectId,

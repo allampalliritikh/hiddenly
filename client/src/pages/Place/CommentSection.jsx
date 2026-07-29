@@ -6,6 +6,7 @@ import { useAuth } from "../../context/AuthContext";
 import UserHoverCard from "../../components/common/UserHoverCard";
 import { commentService } from "../../services/comment.service";
 import { timeAgo } from "../../utils/timeAgo";
+import { showGamificationToast } from "../../utils/gamificationToast";
 import ReplySection from "./ReplySection";
 
 const CommentSection = ({ experienceId }) => {
@@ -46,7 +47,7 @@ const CommentSection = ({ experienceId }) => {
     try {
       setLoading(true);
 
-      await commentService.createComment(
+      const response = await commentService.createComment(
         experienceId,
         text
       );
@@ -55,6 +56,8 @@ const CommentSection = ({ experienceId }) => {
       await fetchComments();
 
       toast.success("Comment added.");
+
+      showGamificationToast(response.gamification);
     } catch (error) {
       console.error(error);
 

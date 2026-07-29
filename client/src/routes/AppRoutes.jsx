@@ -18,6 +18,7 @@ import SearchResults from "../pages/Search/SearchResults";
 import Collections from "../pages/Collections/Collections";
 import CollectionDetail from "../pages/Collections/CollectionDetail";
 import AdminPanel from "../pages/Admin/AdminPanel";
+import Leaderboard from "../pages/Leaderboard/Leaderboard";
 import NotFound from "../pages/NotFound/NotFound";
 
 import ProtectedRoute from "./ProtectedRoute";
@@ -59,6 +60,11 @@ function AppRoutes() {
           <Route
             path="/admin"
             element={<AdminPanel />}
+          />
+
+          <Route
+            path="/leaderboard"
+            element={<Leaderboard />}
           />
 
           <Route

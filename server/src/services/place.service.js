@@ -2,6 +2,7 @@ const Place = require("../models/place.model");
 const Experience = require("../models/experience.model");
 const User = require("../models/user.model");
 const notificationService = require("./notification.service");
+const gamificationService = require("./gamification.service");
 
 // Create Place
 const createPlace = async (
@@ -893,6 +894,14 @@ const toggleLikePlace = async (
       type: "place_like",
       place: place._id,
     });
+
+    // Fire-and-forget: never let a gamification hiccup
+    // break the actual like action.
+    gamificationService
+      .awardXp(place.createdBy, "RECEIVE_PLACE_LIKE")
+      .catch((err) =>
+        console.error("XP award failed:", err.message)
+      );
   }
 
   place.likes = place.likedBy.length;
