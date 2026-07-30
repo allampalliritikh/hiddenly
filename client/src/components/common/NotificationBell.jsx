@@ -1,39 +1,43 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiBell } from "react-icons/fi";
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 
 import { notificationService } from "../../services/notification.service";
 
 const NotificationBell = () => {
-  const [notifications, setNotifications] =
-    useState([]);
-
-  const [open, setOpen] =
-    useState(false);
-
+  const [open, setOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const queryClient = useQueryClient();
 
-  const fetchNotifications = async () => {
-    try {
+  // React Query handles the polling, caching, and
+  // dedupes requests if multiple components ever ask
+  // for notifications at once — replaces the manual
+  // setInterval + useState/useEffect combo.
+  const { data: notifications = [] } = useQuery({
+    queryKey: ["notifications"],
+    queryFn: async () => {
       const response =
         await notificationService.getNotifications();
+      return response.data;
+    },
+    refetchInterval: 10000,
+  });
 
-      setNotifications(response.data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  useEffect(() => {
-    fetchNotifications();
-
-    const interval = setInterval(
-      fetchNotifications,
-      10000
-    );
-
-    return () => clearInterval(interval);
-  }, []);
+  const markAllReadMutation = useMutation({
+    mutationFn: notificationService.markAllAsRead,
+    onSuccess: () => {
+      queryClient.setQueryData(
+        ["notifications"],
+        (prev = []) =>
+          prev.map((n) => ({ ...n, isRead: true }))
+      );
+    },
+  });
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -57,25 +61,9 @@ const NotificationBell = () => {
       );
   }, []);
 
-  const unreadCount =
-    notifications.filter(
-      (n) => !n.isRead
-    ).length;
-
-  const markAllRead = async () => {
-    try {
-      await notificationService.markAllAsRead();
-
-      setNotifications((prev) =>
-        prev.map((n) => ({
-          ...n,
-          isRead: true,
-        }))
-      );
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  const unreadCount = notifications.filter(
+    (n) => !n.isRead
+  ).length;
 
   const getMessage = (notification) => {
     switch (notification.type) {
@@ -130,7 +118,7 @@ const NotificationBell = () => {
             </h3>
 
             <button
-              onClick={markAllRead}
+              onClick={() => markAllReadMutation.mutate()}
               className="text-sm font-medium text-blue-600"
             >
               Mark all read

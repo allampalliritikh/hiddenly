@@ -1,3 +1,4 @@
+import { memo } from "react";
 import {
   FiHeart,
   FiMapPin,
@@ -206,4 +207,4 @@ const PlaceCard = ({ place }) => {
   );
 };
 
-export default PlaceCard;
+export default memo(PlaceCard);

@@ -1,5 +1,5 @@
 import CommentSection from "./CommentSection";
-import { useState } from "react";
+import { useState, memo } from "react";
 import {
   FiCalendar,
   FiChevronLeft,
@@ -516,4 +516,4 @@ const ExperienceCard = ({
   );
 };
 
-export default ExperienceCard;
+export default memo(ExperienceCard);

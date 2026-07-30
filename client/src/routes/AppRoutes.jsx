@@ -1,106 +1,149 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import MainLayout from "../layouts/MainLayout";
-
-import Home from "../pages/Home/Home";
-import Explore from "../pages/Explore/Explore";
-import Place from "../pages/Place/Place";
-import Login from "../pages/Login/Login";
-import ForgotPassword from "../pages/Login/ForgotPassword";
-import ResetPassword from "../pages/Login/ResetPassword";
-import Register from "../pages/Register/Register";
-import Profile from "../pages/Profile/Profile";
-import AddPlace from "../pages/AddPlace/AddPlace";
-import Notifications from "../pages/Notifications/Notifications";
-import ExploreMap from "../pages/ExploreMap";
-import EditProfile from "../pages/Profile/EditProfile";
-import SearchResults from "../pages/Search/SearchResults";
-import Collections from "../pages/Collections/Collections";
-import CollectionDetail from "../pages/Collections/CollectionDetail";
-import AdminPanel from "../pages/Admin/AdminPanel";
-import Leaderboard from "../pages/Leaderboard/Leaderboard";
-import NotFound from "../pages/NotFound/NotFound";
-
 import ProtectedRoute from "./ProtectedRoute";
+
+// Route-level code splitting: each page is only
+// downloaded when the user actually navigates to it,
+// instead of all being bundled into the initial load.
+const Home = lazy(() => import("../pages/Home/Home"));
+const Explore = lazy(() => import("../pages/Explore/Explore"));
+const Place = lazy(() => import("../pages/Place/Place"));
+const Login = lazy(() => import("../pages/Login/Login"));
+const ForgotPassword = lazy(() =>
+  import("../pages/Login/ForgotPassword")
+);
+const ResetPassword = lazy(() =>
+  import("../pages/Login/ResetPassword")
+);
+const Register = lazy(() => import("../pages/Register/Register"));
+const Profile = lazy(() => import("../pages/Profile/Profile"));
+const AddPlace = lazy(() => import("../pages/AddPlace/AddPlace"));
+const Notifications = lazy(() =>
+  import("../pages/Notifications/Notifications")
+);
+const ExploreMap = lazy(() => import("../pages/ExploreMap"));
+const EditProfile = lazy(() =>
+  import("../pages/Profile/EditProfile")
+);
+const SearchResults = lazy(() =>
+  import("../pages/Search/SearchResults")
+);
+const Collections = lazy(() =>
+  import("../pages/Collections/Collections")
+);
+const CollectionDetail = lazy(() =>
+  import("../pages/Collections/CollectionDetail")
+);
+const AdminPanel = lazy(() => import("../pages/Admin/AdminPanel"));
+const Leaderboard = lazy(() =>
+  import("../pages/Leaderboard/Leaderboard")
+);
+const NotFound = lazy(() => import("../pages/NotFound/NotFound"));
+
+// Simple, theme-matching fallback shown while a lazy
+// page chunk is downloading. Kept intentionally minimal
+// so it doesn't itself add noticeable weight.
+const PageLoader = () => (
+  <div className="flex min-h-[60vh] items-center justify-center">
+    <div className="h-10 w-10 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
+  </div>
+);
 
 function AppRoutes() {
   return (
     <BrowserRouter>
-      <Routes>
-        {/* Main Layout */}
-        <Route element={<MainLayout />}>
-          <Route path="/" element={<Home />} />
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          {/* Main Layout */}
+          <Route element={<MainLayout />}>
+            <Route path="/" element={<Home />} />
+
+            <Route
+              path="/explore"
+              element={<Explore />}
+            />
+
+            <Route path="/map" element={<ExploreMap />} />
+
+            <Route
+              path="/search"
+              element={<SearchResults />}
+            />
+
+            <Route
+              path="/collections"
+              element={
+                <ProtectedRoute>
+                  <Collections />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/collections/:id"
+              element={<CollectionDetail />}
+            />
+
+            <Route
+              path="/admin"
+              element={<AdminPanel />}
+            />
+
+            <Route
+              path="/leaderboard"
+              element={<Leaderboard />}
+            />
+
+            <Route
+              path="/profile/edit"
+              element={
+                <ProtectedRoute>
+                  <EditProfile />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/place/:id"
+              element={<Place />}
+            />
+
+            <Route
+              path="/profile/:username"
+              element={
+                <ProtectedRoute>
+                  <Profile />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/notifications"
+              element={
+                <ProtectedRoute>
+                  <Notifications />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/add-place"
+              element={
+                <ProtectedRoute>
+                  <AddPlace />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* Catch-all 404 — must be the last route
+                inside MainLayout so the navbar still shows */}
+            <Route path="*" element={<NotFound />} />
+          </Route>
 
           <Route
-            path="/explore"
-            element={<Explore />}
-          />
-
-          <Route path="/map" element={<ExploreMap />} />
-
-          <Route
-            path="/search"
-            element={<SearchResults />}
-          />
-
-          <Route
-            path="/collections"
-            element={
-              <ProtectedRoute>
-                <Collections />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/collections/:id"
-            element={<CollectionDetail />}
-          />
-
-          <Route
-            path="/admin"
-            element={<AdminPanel />}
-          />
-
-          <Route
-            path="/leaderboard"
-            element={<Leaderboard />}
-          />
-
-          <Route
-  path="/profile/edit"
-  element={
-    <ProtectedRoute>
-      <EditProfile />
-    </ProtectedRoute>
-  }
-/>
-
-          <Route
-            path="/place/:id"
-            element={<Place />}
-          />
-
-          <Route
-            path="/profile/:username"
-            element={
-              <ProtectedRoute>
-                <Profile />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/notifications"
-            element={
-              <ProtectedRoute>
-                <Notifications />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/add-place"
+            path="/place/:id/edit"
             element={
               <ProtectedRoute>
                 <AddPlace />
@@ -108,41 +151,28 @@ function AppRoutes() {
             }
           />
 
-          {/* Catch-all 404 — must be the last route
-              inside MainLayout so the navbar still shows */}
-          <Route path="*" element={<NotFound />} />
-        </Route>
+          {/* Auth Routes */}
+          <Route
+            path="/login"
+            element={<Login />}
+          />
 
-        <Route
-  path="/place/:id/edit"
-  element={
-    <ProtectedRoute>
-      <AddPlace />
-    </ProtectedRoute>
-  }
-/>
+          <Route
+            path="/forgot-password"
+            element={<ForgotPassword />}
+          />
 
-        {/* Auth Routes */}
-        <Route
-          path="/login"
-          element={<Login />}
-        />
+          <Route
+            path="/reset-password/:token"
+            element={<ResetPassword />}
+          />
 
-        <Route
-          path="/forgot-password"
-          element={<ForgotPassword />}
-        />
-
-        <Route
-          path="/reset-password/:token"
-          element={<ResetPassword />}
-        />
-
-        <Route
-          path="/register"
-          element={<Register />}
-        />
-      </Routes>
+          <Route
+            path="/register"
+            element={<Register />}
+          />
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }
