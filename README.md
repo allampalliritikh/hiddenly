@@ -171,4 +171,4 @@ All API routes are mounted under `/api` in `server/src/app.js`:
 
 ## License
 
-Add your preferred license here (e.g. MIT).
+This project is licensed under the [MIT License](./LICENSE).
