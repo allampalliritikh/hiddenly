@@ -75,7 +75,10 @@ function AddPlace() {
           city: place.city || "",
           state: place.state || "",
           country: place.country || "India",
-          budget: place.budget || "",
+          budget: (place.budget || "").replace(
+            /^\s*₹\s*/,
+            ""
+          ),
           bestTime: place.bestTime || "",
           parking: place.parking || false,
           wifi: place.wifi || false,
@@ -231,7 +234,12 @@ const handleSubmit = async (e) => {
     data.append("city", formData.city);
     data.append("state", formData.state);
     data.append("country", formData.country);
-    data.append("budget", formData.budget);
+    data.append(
+      "budget",
+      formData.budget.trim()
+        ? `₹${formData.budget.trim()}`
+        : ""
+    );
     data.append("bestTime", formData.bestTime);
     data.append("photographyScore", formData.photographyScore);
 
@@ -501,9 +509,9 @@ navigate(`/place/${placeId}`);
 </button>
 
     {locationVerified && (
-      <div className="space-y-4 rounded-2xl border border-green-500/30 bg-green-500/10 p-5">
+      <div className="space-y-4 rounded-2xl border border-green-200 bg-green-50 p-5">
         <div>
-          <h3 className="text-lg font-semibold text-green-400">
+          <h3 className="text-lg font-semibold text-green-700">
             ✅ Location Verified
           </h3>
 
@@ -556,14 +564,20 @@ navigate(`/place/${placeId}`);
         Budget
       </label>
 
-      <input
-        type="text"
-        name="budget"
-        value={formData.budget}
-        onChange={handleChange}
-        placeholder="₹500 for two"
-        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-      />
+      <div className="flex items-center rounded-xl border border-slate-200 bg-slate-50 transition focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100">
+        <span className="pl-4 pr-1 font-semibold text-slate-500 select-none">
+          ₹
+        </span>
+
+        <input
+          type="text"
+          name="budget"
+          value={formData.budget}
+          onChange={handleChange}
+          placeholder="500 for two"
+          className="w-full bg-transparent py-3 pr-4 text-slate-900 outline-none"
+        />
+      </div>
     </div>
 
     <div>

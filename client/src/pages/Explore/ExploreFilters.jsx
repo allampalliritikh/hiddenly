@@ -111,15 +111,26 @@ const ExploreFilters = ({
       {/* Budget, Rating, Sort */}
 
       <div className="mt-4 grid gap-4 sm:grid-cols-3">
-        <input
-          type="text"
-          placeholder="Budget (e.g. ₹500)"
-          value={filters.budget}
-          onChange={(e) =>
-            handleField("budget", e.target.value)
-          }
-          className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-        />
+        <div className="flex items-center rounded-xl border border-slate-200 bg-slate-50 transition focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100">
+          <span className="pl-4 pr-1 font-semibold text-slate-400 select-none">
+            ₹
+          </span>
+
+          <input
+            type="text"
+            placeholder="500"
+            value={filters.budget.replace(/^₹/, "")}
+            onChange={(e) =>
+              handleField(
+                "budget",
+                e.target.value
+                  ? `₹${e.target.value}`
+                  : ""
+              )
+            }
+            className="w-full bg-transparent py-3 pr-4 text-slate-900 outline-none placeholder:text-slate-400"
+          />
+        </div>
 
         <select
           value={filters.minRating}

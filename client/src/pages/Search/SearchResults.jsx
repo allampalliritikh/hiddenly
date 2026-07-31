@@ -229,9 +229,17 @@ const SearchResults = () => {
                       }
                       className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-md"
                     >
-                      <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-amber-50">
-                        <FiMessageSquare className="text-amber-600" />
-                      </div>
+                      {exp.user?.avatar ? (
+                        <img
+                          src={exp.user.avatar}
+                          alt={exp.user.fullName}
+                          className="h-16 w-16 shrink-0 rounded-xl object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-amber-50">
+                          <FiMessageSquare className="text-amber-600" />
+                        </div>
+                      )}
 
                       <div className="min-w-0">
                         <p className="truncate font-semibold text-slate-900">
@@ -239,7 +247,10 @@ const SearchResults = () => {
                         </p>
 
                         <p className="truncate text-sm text-slate-500">
-                          at {exp.place?.name || "a place"}
+                          by @
+                          {exp.user?.username ||
+                            "someone"}{" "}
+                          · {exp.place?.name || "a place"}
                         </p>
 
                         <p className="mt-1 line-clamp-2 text-xs text-slate-400">

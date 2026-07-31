@@ -11,6 +11,25 @@ const globalSearch = async (query, limit = 5) => {
 
   const regex = { $regex: query, $options: "i" };
 
+  // A cafe's name usually isn't repeated inside every
+  // review written about it — so matching experiences
+  // only against their own title/story would silently
+  // hide every creator whose review didn't happen to
+  // type the place's name. Find matching places first,
+  // then treat "belongs to one of those places" as an
+  // equally valid match.
+  const matchingPlaceIds = await Place.find({
+    name: regex,
+  }).distinct("_id");
+
+  const experienceFilter = {
+    $or: [
+      { title: regex },
+      { story: regex },
+      { place: { $in: matchingPlaceIds } },
+    ],
+  };
+
   const [users, places, experiences] = await Promise.all([
     User.find({
       $or: [{ fullName: regex }, { username: regex }],
@@ -29,12 +48,11 @@ const globalSearch = async (query, limit = 5) => {
       .select("name city state category images")
       .limit(limit),
 
-    Experience.find({
-      $or: [{ title: regex }, { story: regex }],
-    })
+    Experience.find(experienceFilter)
       .populate("place", "name")
       .populate("user", "fullName username avatar")
       .select("title story rating images place user")
+      .sort({ createdAt: -1 })
       .limit(limit),
   ]);
 
@@ -79,8 +97,17 @@ const searchByType = async (
     };
   } else if (type === "experiences") {
     Model = Experience;
+
+    const matchingPlaceIds = await Place.find({
+      name: regex,
+    }).distinct("_id");
+
     filter = {
-      $or: [{ title: regex }, { story: regex }],
+      $or: [
+        { title: regex },
+        { story: regex },
+        { place: { $in: matchingPlaceIds } },
+      ],
     };
     populateFields = [
       { path: "place", select: "name" },

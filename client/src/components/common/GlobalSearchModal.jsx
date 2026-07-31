@@ -273,9 +273,17 @@ const GlobalSearchModal = ({ onClose }) => {
                   }
                   className="flex w-full items-center gap-3 rounded-2xl p-2.5 text-left transition hover:bg-slate-50"
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50">
-                    <FiMessageSquare className="text-amber-600" />
-                  </div>
+                  {exp.user?.avatar ? (
+                    <img
+                      src={exp.user.avatar}
+                      alt={exp.user.fullName}
+                      className="h-11 w-11 shrink-0 rounded-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50">
+                      <FiMessageSquare className="text-amber-600" />
+                    </div>
+                  )}
 
                   <div className="min-w-0">
                     <p className="truncate font-medium text-slate-900">
@@ -283,7 +291,9 @@ const GlobalSearchModal = ({ onClose }) => {
                     </p>
 
                     <p className="truncate text-sm text-slate-500">
-                      at {exp.place?.name || "a place"}
+                      by @
+                      {exp.user?.username || "someone"} ·{" "}
+                      {exp.place?.name || "a place"}
                     </p>
                   </div>
                 </button>

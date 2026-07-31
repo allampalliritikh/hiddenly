@@ -164,7 +164,7 @@ const Explore = () => {
         subtitle="Discover authentic cafés, viewpoints, street food, weekend trips, and hidden gems recommended by locals."
       />
 
-      <section className="px-6 pb-6">
+      <section className="px-6 pb-6 pt-10">
         <div className="mx-auto max-w-5xl">
           <ExploreFilters
             filters={filters}
